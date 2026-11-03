@@ -83,9 +83,9 @@ const TechStack = () => {
                   ? {}
                   : { y: -3, transition: { duration: 0.2 } }
               }
-              className="p-6 rounded-2xl bg-zinc-900/60 border border-white/[0.08] flex flex-col justify-between space-y-6 hover:border-amber-400/35 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all duration-300"
+              className="p-6 rounded-2xl bg-zinc-900/60 border border-white/[0.08] flex flex-col hover:border-amber-400/35 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all duration-300 h-full"
             >
-              <div>
+              <div className="mb-5 sm:min-h-[58px]">
                 <h3 className="text-lg font-semibold text-zinc-100 mb-1.5">
                   {domain.category}
                 </h3>
@@ -94,7 +94,7 @@ const TechStack = () => {
                 </p>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-2.5 flex-1">
                 {domain.items.map((tech) => (
                   <div
                     key={tech.name}
@@ -108,6 +108,9 @@ const TechStack = () => {
                         loading="lazy"
                         width={24}
                         height={24}
+                        onError={(e) => {
+                          e.currentTarget.style.visibility = "hidden";
+                        }}
                       />
                     </div>
                     <div className="min-w-0 flex-grow">

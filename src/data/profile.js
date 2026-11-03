@@ -1,3 +1,6 @@
+import awsIcon from "../assets/aws.svg";
+import sqlIcon from "../assets/sql.svg";
+
 export const personalInfo = {
   name: "Peratchi Manikandan",
   headline: "Full Stack Developer | MERN | AWS",
@@ -73,26 +76,31 @@ export const skills = {
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
     },
     {
-      name: "MySQL / SQL",
-      focus: "Relational schemas, queries & constraints",
+      name: "MySQL",
+      focus: "Relational schemas, constraints & transactions",
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+    },
+    {
+      name: "SQL",
+      focus: "Relational database queries & optimization",
+      icon: sqlIcon,
     },
   ],
   cloud: [
     {
       name: "AWS EC2",
       focus: "Virtual server hosting & management",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      icon: awsIcon,
     },
     {
       name: "AWS S3",
       focus: "Cloud object storage",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      icon: awsIcon,
     },
     {
       name: "AWS RDS",
       focus: "Managed relational database services",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      icon: awsIcon,
     },
   ],
   tools: [
