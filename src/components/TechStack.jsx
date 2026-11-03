@@ -106,6 +106,7 @@ const TechStack = () => {
                         alt={tech.name}
                         className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
                         loading="lazy"
+                        decoding="async"
                         width={24}
                         height={24}
                         onError={(e) => {

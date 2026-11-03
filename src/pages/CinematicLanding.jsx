@@ -34,12 +34,15 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
         aria-hidden="true"
       >
         {/* Soft background portrait watermark */}
-        <div className="absolute inset-0 opacity-[0.07] mix-blend-multiply pointer-events-none">
+        <div
+          className="absolute inset-0 opacity-[0.06] mix-blend-multiply pointer-events-none overflow-hidden"
+          style={{ contain: "strict" }}
+        >
           <img
             src={profileImg}
             alt=""
             aria-hidden="true"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-top pointer-events-none"
             loading="eager"
             decoding="async"
           />

@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense } from "react";
+import { Component, lazy, Suspense, useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -11,6 +11,30 @@ const Projects = lazy(() => import("./pages/Projects"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
 const ChatBot = lazy(() => import("./components/chatbot/ChatBot"));
+
+// Defers heavy ChatBot loading until main thread is idle and hero is interactive
+const DeferredChatBot = () => {
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    if ("requestIdleCallback" in window) {
+      const handle = window.requestIdleCallback(() => setShouldLoad(true), {
+        timeout: 2500,
+      });
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = setTimeout(() => setShouldLoad(true), 1800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!shouldLoad) return null;
+
+  return (
+    <Suspense fallback={null}>
+      <ChatBot />
+    </Suspense>
+  );
+};
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -66,9 +90,7 @@ function App() {
   return (
     <ErrorBoundary>
       <Router>
-        <Suspense fallback={null}>
-          <ChatBot />
-        </Suspense>
+        <DeferredChatBot />
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/cinematic" element={<CinematicLanding />} />

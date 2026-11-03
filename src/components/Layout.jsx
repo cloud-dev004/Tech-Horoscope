@@ -3,6 +3,7 @@ import { Menu, X, Download } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Footer from "./Footer";
+import CustomCursor from "./CustomCursor";
 import { Github, Linkedin } from "./icons/SocialIcons";
 import { personalInfo } from "../data/profile";
 
@@ -25,7 +26,16 @@ const Layout = () => {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 24);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -50,6 +60,7 @@ const Layout = () => {
 
   return (
     <div className="min-h-[100dvh] flex flex-col overflow-x-hidden w-full relative z-10 bg-[#FFF3E0] text-[#111111]">
+      <CustomCursor />
       {/* ── Animated Navbar ─────────────────────────────────────────────────── */}
       <motion.header
         initial={prefersReducedMotion ? false : { opacity: 0 }}

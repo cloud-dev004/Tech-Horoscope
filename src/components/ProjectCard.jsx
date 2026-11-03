@@ -31,6 +31,7 @@ const ProjectCard = ({ project, index }) => {
               alt={project.title}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               loading="lazy"
+              decoding="async"
               width={project.imgWidth}
               height={project.imgHeight}
             />

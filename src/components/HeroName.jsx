@@ -12,7 +12,7 @@ const HeroName = () => {
   return (
     <h1
       aria-label="Peratchi Manikandan"
-      className="flex flex-col sm:flex-row items-center justify-center sm:gap-x-4 leading-[0.88] select-none tracking-tight cursor-default m-0 p-0 font-normal"
+      className="flex flex-col sm:flex-row items-center justify-center sm:gap-x-4 leading-[0.88] select-none tracking-tight cursor-default m-0 p-0 font-normal min-h-[4rem] sm:min-h-[5.5rem] md:min-h-[6.5rem] lg:min-h-[7.5rem]"
     >
       {/* First Name: PERATCHI */}
       <motion.span

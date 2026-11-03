@@ -152,3 +152,13 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Optimization for off-screen rendering: skip painting until near viewport */
+#projects,
+#experience,
+#skills,
+#education,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
