@@ -26,11 +26,16 @@ const Projects = () => {
         </h1>
 
         <p className="text-zinc-400 text-base leading-relaxed">
-          Full-stack web applications and cloud projects built with React, Node.js, Express, Flask, and AWS.
+          Full-stack web applications and cloud projects built with React,
+          Node.js, Express, Flask, and AWS.
         </p>
 
         {/* Filter Chips */}
-        <div className="flex flex-wrap gap-2.5 pt-4" role="tablist" aria-label="Filter projects">
+        <div
+          className="flex flex-wrap gap-2.5 pt-4"
+          role="tablist"
+          aria-label="Filter projects"
+        >
           {categories.map((category) => {
             const isActive = activeFilter === category;
             return (
@@ -55,10 +60,7 @@ const Projects = () => {
       </motion.div>
 
       {/* Projects Grid with AnimatePresence */}
-      <motion.div
-        layout
-        className="grid grid-cols-1 md:grid-cols-2 gap-8"
-      >
+      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, index) => (
             <motion.div

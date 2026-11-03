@@ -1,5 +1,12 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Github, Linkedin } from "../components/icons/SocialIcons";
@@ -58,8 +65,8 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
   const handleMouseMove = (e) => {
     if (prefersReducedMotion) return;
     const { innerWidth, innerHeight } = window;
-    mouseX.set((e.clientX / innerWidth) - 0.5);
-    mouseY.set((e.clientY / innerHeight) - 0.5);
+    mouseX.set(e.clientX / innerWidth - 0.5);
+    mouseY.set(e.clientY / innerHeight - 0.5);
   };
 
   const scrollToNextSection = () => {
@@ -109,10 +116,17 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
       style={{ fontFamily: "'Bebas Neue', 'Plus Jakarta Sans', sans-serif" }}
     >
       {/* ── 1. LIVING ATMOSPHERIC BACKGROUND ─────────────────────────────────── */}
-      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+      <div
+        className="absolute inset-0 pointer-events-none -z-10 overflow-hidden"
+        aria-hidden="true"
+      >
         {/* Soft background portrait watermark with gentle slow breath */}
         <motion.div
-          animate={prefersReducedMotion ? {} : { scale: [1, 1.03, 1], opacity: [0.09, 0.13, 0.09] }}
+          animate={
+            prefersReducedMotion
+              ? {}
+              : { scale: [1, 1.03, 1], opacity: [0.09, 0.13, 0.09] }
+          }
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           className="absolute inset-0 mix-blend-multiply filter blur-[1px]"
         >
@@ -132,10 +146,16 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
           }}
         />
         <motion.div
-          animate={prefersReducedMotion ? {} : { scale: [1, 1.1, 1], opacity: [0.22, 0.32, 0.22] }}
+          animate={
+            prefersReducedMotion
+              ? {}
+              : { scale: [1, 1.1, 1], opacity: [0.22, 0.32, 0.22] }
+          }
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
           className="absolute -top-36 left-1/2 -translate-x-1/2 w-[760px] h-[540px] rounded-full blur-3xl pointer-events-none"
-          style={{ background: "radial-gradient(circle, #D72638 0%, transparent 70%)" }}
+          style={{
+            background: "radial-gradient(circle, #D72638 0%, transparent 70%)",
+          }}
         />
 
         {/* Floating gentle light particles */}
@@ -166,14 +186,17 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
 
       {/* ── 2. CENTER STAGE CONTENT ────────────────────────────────────────── */}
       <main className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center">
-        
         {/* REVEALED PORTRAIT: Appears above name when animation completes */}
         {/* FRAMELESS: Completely cut-out silhouette with dynamic glowing backlit halo */}
         <div className="min-h-[220px] sm:min-h-[260px] flex items-center justify-center mb-3 sm:mb-5">
           <AnimatePresence>
             {isNameComplete && (
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.82, y: -24 }}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, scale: 0.82, y: -24 }
+                }
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.82 }}
                 transition={{
@@ -184,9 +207,19 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
               >
                 {/* Dynamic Backlit Glowing Halo (Pulses continuously & reacts to mouse parallax) */}
                 <motion.div
-                  style={prefersReducedMotion
-                    ? { background: "radial-gradient(circle, rgba(215, 38, 56, 0.58) 0%, rgba(215, 38, 56, 0.22) 48%, transparent 72%)" }
-                    : { x: auraShiftX, y: auraShiftY, background: "radial-gradient(circle, rgba(215, 38, 56, 0.58) 0%, rgba(215, 38, 56, 0.22) 48%, transparent 72%)" }}
+                  style={
+                    prefersReducedMotion
+                      ? {
+                          background:
+                            "radial-gradient(circle, rgba(215, 38, 56, 0.58) 0%, rgba(215, 38, 56, 0.22) 48%, transparent 72%)",
+                        }
+                      : {
+                          x: auraShiftX,
+                          y: auraShiftY,
+                          background:
+                            "radial-gradient(circle, rgba(215, 38, 56, 0.58) 0%, rgba(215, 38, 56, 0.22) 48%, transparent 72%)",
+                        }
+                  }
                   animate={
                     prefersReducedMotion
                       ? {}
@@ -320,7 +353,9 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
             >
               {/* Role Title in Netflix Letter Style */}
               <motion.p
-                initial={prefersReducedMotion ? false : { letterSpacing: "0.15em" }}
+                initial={
+                  prefersReducedMotion ? false : { letterSpacing: "0.15em" }
+                }
                 animate={{ letterSpacing: "0.32em" }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#111111] uppercase"
@@ -332,7 +367,9 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
               <div className="flex flex-wrap items-center justify-center gap-4 pt-1 font-['Plus_Jakarta_Sans'] font-bold text-sm sm:text-base">
                 {/* Button 1: Selected Work (Primary Red) */}
                 <motion.div
-                  whileHover={prefersReducedMotion ? {} : { scale: 1.04, y: -2 }}
+                  whileHover={
+                    prefersReducedMotion ? {} : { scale: 1.04, y: -2 }
+                  }
                   whileTap={prefersReducedMotion ? {} : { scale: 0.97 }}
                   transition={{ duration: 0.18 }}
                 >
@@ -350,7 +387,9 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
 
                 {/* Button 2: Get in Touch (Secondary Black Outline) */}
                 <motion.div
-                  whileHover={prefersReducedMotion ? {} : { scale: 1.04, y: -2 }}
+                  whileHover={
+                    prefersReducedMotion ? {} : { scale: 1.04, y: -2 }
+                  }
                   whileTap={prefersReducedMotion ? {} : { scale: 0.97 }}
                   transition={{ duration: 0.18 }}
                 >
@@ -403,7 +442,11 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
                     </span>
                     <motion.div
                       animate={prefersReducedMotion ? {} : { y: [0, 6, 0] }}
-                      transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                      transition={{
+                        duration: 1.8,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
                     >
                       <ChevronDown size={18} className="text-[#D72638]" />
                     </motion.div>

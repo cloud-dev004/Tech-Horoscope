@@ -16,36 +16,108 @@ export const personalInfo = {
 
 export const skills = {
   languages: [
-    { name: "JavaScript", focus: "ES6+, Async/Await, Web APIs", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
-    { name: "Python", focus: "FastAPI, Flask, Scripting", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
-    { name: "C", focus: "Data Structures & Core Algorithms", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" },
+    {
+      name: "JavaScript",
+      focus: "ES6+, Async/Await, Web APIs",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+    },
+    {
+      name: "Python",
+      focus: "FastAPI, Flask, Scripting",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+    },
+    {
+      name: "C",
+      focus: "Data Structures & Core Algorithms",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
+    },
   ],
   frontend: [
-    { name: "React.js", focus: "Components, Hooks, State Management", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
-    { name: "HTML5 & CSS3", focus: "Semantic markup, Responsive design", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" },
-    { name: "Tailwind CSS", focus: "Utility-first design & modern styling", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+    {
+      name: "React.js",
+      focus: "Components, Hooks, State Management",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    },
+    {
+      name: "HTML5 & CSS3",
+      focus: "Semantic markup, Responsive design",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+    },
+    {
+      name: "Tailwind CSS",
+      focus: "Utility-first design & modern styling",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+    },
   ],
   backend: [
-    { name: "Node.js & Express.js", focus: "RESTful APIs & Middleware", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-    { name: "Flask & FastAPI", focus: "Python microservices & APIs", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
-    { name: "JWT Authentication", focus: "Secure auth & session management", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/json/json-plain.svg" },
+    {
+      name: "Node.js & Express.js",
+      focus: "RESTful APIs & Middleware",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+    },
+    {
+      name: "Flask & FastAPI",
+      focus: "Python microservices & APIs",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+    },
+    {
+      name: "JWT Authentication",
+      focus: "Secure auth & session management",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/json/json-plain.svg",
+    },
   ],
   databases: [
-    { name: "MongoDB", focus: "Document modeling & aggregations", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
-    { name: "MySQL / SQL", focus: "Relational schemas, queries & constraints", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
+    {
+      name: "MongoDB",
+      focus: "Document modeling & aggregations",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
+    },
+    {
+      name: "MySQL / SQL",
+      focus: "Relational schemas, queries & constraints",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+    },
   ],
   cloud: [
-    { name: "AWS EC2", focus: "Virtual server hosting & management", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
-    { name: "AWS S3", focus: "Cloud object storage", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
-    { name: "AWS RDS", focus: "Managed relational database services", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
+    {
+      name: "AWS EC2",
+      focus: "Virtual server hosting & management",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    },
+    {
+      name: "AWS S3",
+      focus: "Cloud object storage",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    },
+    {
+      name: "AWS RDS",
+      focus: "Managed relational database services",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    },
   ],
   tools: [
-    { name: "Git & GitHub", focus: "Version control & collaboration", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" },
-    { name: "Postman", focus: "API testing & documentation", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" },
-    { name: "Docker (basic)", focus: "Containerization fundamentals", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
+    {
+      name: "Git & GitHub",
+      focus: "Version control & collaboration",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+    },
+    {
+      name: "Postman",
+      focus: "API testing & documentation",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
+    },
+    {
+      name: "Docker (basic)",
+      focus: "Containerization fundamentals",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
+    },
   ],
   core: [
-    { name: "Data Structures & Algorithms", focus: "Problem solving (~90 LeetCode solved)", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" },
+    {
+      name: "Data Structures & Algorithms",
+      focus: "Problem solving (~90 LeetCode solved)",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg",
+    },
   ],
 };
 
@@ -112,7 +184,8 @@ export const achievements = [
     id: "leetcode",
     title: "LeetCode Problem Solving",
     highlight: "~90 Problems Solved",
-    description: "Solved around 90 problems on LeetCode focusing on data structures and algorithms.",
+    description:
+      "Solved around 90 problems on LeetCode focusing on data structures and algorithms.",
     url: "https://leetcode.com/u/cloudmani",
   },
 ];

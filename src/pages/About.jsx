@@ -1,6 +1,12 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, Briefcase, GraduationCap } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Briefcase,
+  GraduationCap,
+} from "lucide-react";
 import { personalInfo, experience, education } from "../data/profile";
 
 const commitments = [
@@ -26,7 +32,10 @@ const About = () => {
           to="/"
           className="inline-flex items-center gap-2 text-sm font-mono text-zinc-400 hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded p-1"
         >
-          <ArrowLeft size={16} className="group-hover:-translate-x-1.5 transition-transform duration-200" />
+          <ArrowLeft
+            size={16}
+            className="group-hover:-translate-x-1.5 transition-transform duration-200"
+          />
           <span>Return to Home</span>
         </Link>
       </motion.div>
@@ -50,11 +59,12 @@ const About = () => {
         </p>
 
         <div className="space-y-4 text-zinc-400 leading-relaxed text-base">
+          <p>{personalInfo.summary}</p>
           <p>
-            {personalInfo.summary}
-          </p>
-          <p>
-            Currently pursuing a Master of Computer Applications (MCA) at Francis Xavier Engineering College, Tirunelveli (2025 – 2027), while actively building full-stack personal projects and expanding practical AWS cloud deployment skills.
+            Currently pursuing a Master of Computer Applications (MCA) at
+            Francis Xavier Engineering College, Tirunelveli (2025 – 2027), while
+            actively building full-stack personal projects and expanding
+            practical AWS cloud deployment skills.
           </p>
         </div>
       </motion.section>
@@ -73,8 +83,14 @@ const About = () => {
         </h2>
         <ul className="space-y-3" role="list">
           {commitments.map((p) => (
-            <li key={p} className="flex items-start gap-3 text-sm text-zinc-300 leading-relaxed">
-              <CheckCircle2 size={18} className="text-amber-400 shrink-0 mt-0.5" />
+            <li
+              key={p}
+              className="flex items-start gap-3 text-sm text-zinc-300 leading-relaxed"
+            >
+              <CheckCircle2
+                size={18}
+                className="text-amber-400 shrink-0 mt-0.5"
+              />
               <span>{p}</span>
             </li>
           ))}
@@ -116,7 +132,9 @@ const About = () => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Briefcase size={18} className="text-amber-400 shrink-0" />
-                  <h3 className="font-bold text-lg text-zinc-100">{exp.title}</h3>
+                  <h3 className="font-bold text-lg text-zinc-100">
+                    {exp.title}
+                  </h3>
                 </div>
                 <span className="font-mono text-xs px-2.5 py-1 rounded bg-zinc-800 text-amber-400 border border-white/[0.06]">
                   {exp.period}
@@ -127,7 +145,10 @@ const About = () => {
               </div>
               <ul className="space-y-2 list-none pl-0 pt-1">
                 {exp.bullets.map((b, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-2 text-sm text-zinc-400 leading-relaxed">
+                  <li
+                    key={bIdx}
+                    className="flex items-start gap-2 text-sm text-zinc-400 leading-relaxed"
+                  >
                     <span className="mt-2 w-1.5 h-1.5 rounded-full bg-amber-400/80 shrink-0" />
                     <span>{b}</span>
                   </li>
@@ -157,8 +178,13 @@ const About = () => {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <GraduationCap size={18} className="text-amber-400 shrink-0" />
-                  <h3 className="font-bold text-lg text-zinc-100">{edu.degree}</h3>
+                  <GraduationCap
+                    size={18}
+                    className="text-amber-400 shrink-0"
+                  />
+                  <h3 className="font-bold text-lg text-zinc-100">
+                    {edu.degree}
+                  </h3>
                 </div>
                 <span className="font-mono text-xs px-2.5 py-1 rounded bg-zinc-800 text-amber-400 border border-white/[0.06]">
                   {edu.period}
@@ -166,7 +192,9 @@ const About = () => {
               </div>
               <div className="flex flex-wrap items-center justify-between text-sm text-zinc-400">
                 <span>{edu.institution}</span>
-                <span className="font-mono text-xs text-amber-400/90">{edu.grade}</span>
+                <span className="font-mono text-xs text-amber-400/90">
+                  {edu.grade}
+                </span>
               </div>
             </motion.div>
           ))}
@@ -188,7 +216,10 @@ const About = () => {
               className="group inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold px-6 py-3 rounded-xl transition-colors text-sm shadow-sm"
             >
               <span>Explore Projects</span>
-              <ArrowRight size={16} className="group-hover:translate-x-1.5 transition-transform duration-200" />
+              <ArrowRight
+                size={16}
+                className="group-hover:translate-x-1.5 transition-transform duration-200"
+              />
             </Link>
           </motion.div>
         </motion.div>

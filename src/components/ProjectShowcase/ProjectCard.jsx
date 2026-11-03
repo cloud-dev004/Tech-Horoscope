@@ -25,7 +25,9 @@ const ProjectCard = memo(({ project, onOpenModal }) => {
             />
           ) : (
             <div className="w-full h-full bg-zinc-800 flex items-center justify-center">
-              <span className="text-zinc-500 text-xs font-mono">No preview image</span>
+              <span className="text-zinc-500 text-xs font-mono">
+                No preview image
+              </span>
             </div>
           )}
 

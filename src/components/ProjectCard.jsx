@@ -12,11 +12,13 @@ const ProjectCard = ({ project, index }) => {
       initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.55, delay: index * 0.09, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.55,
+        delay: index * 0.09,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       whileHover={
-        prefersReducedMotion
-          ? {}
-          : { y: -4, transition: { duration: 0.2 } }
+        prefersReducedMotion ? {} : { y: -4, transition: { duration: 0.2 } }
       }
       className="group relative bg-zinc-900/60 rounded-2xl overflow-hidden border border-white/[0.08] hover:border-amber-400/35 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all duration-300 flex flex-col justify-between h-full"
     >

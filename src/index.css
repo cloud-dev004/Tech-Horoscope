@@ -2,35 +2,35 @@
 
 @theme {
   /* ── Cream Background, Red Foreground, Black Highlights Design System ── */
-  --color-primary: #D72638; /* Cinematic Red */
+  --color-primary: #d72638; /* Cinematic Red */
   --color-primary-hover: #b81d2d;
-  --color-accent: #D72638;
-  --color-cream: #FFF3E0; /* Warm Cream */
-  --color-red-main: #D72638;
+  --color-accent: #d72638;
+  --color-cream: #fff3e0; /* Warm Cream */
+  --color-red-main: #d72638;
   --color-black-main: #111111;
 
-  --color-bg-dark: #FFF3E0;
-  --color-surface-dark: #FAECD6;
-  --color-surface-card: #F5E4CA;
+  --color-bg-dark: #fff3e0;
+  --color-surface-dark: #faecd6;
+  --color-surface-card: #f5e4ca;
   --color-border-subtle: rgba(17, 17, 17, 0.12);
   --color-border-hover: rgba(215, 38, 56, 0.45);
 
   --color-text-dark-primary: #111111;
   --color-text-dark-secondary: #2c2c2c;
-  --color-text-dark-label: #D72638;
+  --color-text-dark-label: #d72638;
   --color-text-dark-muted: #555555;
   --color-text-dark-tech: #111111;
 
   /* Semantic mappings for utility classes */
-  --color-amber-400: #D72638;
+  --color-amber-400: #d72638;
   --color-amber-300: #e8384b;
   --color-amber-500: #b81d2d;
   --color-amber-600: #9e1423;
 
-  --color-zinc-950: #FFF3E0;
-  --color-zinc-900: #FAECD6;
-  --color-zinc-800: #F3DEC2;
-  --color-zinc-700: #EAD0AE;
+  --color-zinc-950: #fff3e0;
+  --color-zinc-900: #faecd6;
+  --color-zinc-800: #f3dec2;
+  --color-zinc-700: #ead0ae;
   --color-zinc-600: #555555;
   --color-zinc-500: #333333;
   --color-zinc-400: #222222;
@@ -38,8 +38,10 @@
   --color-zinc-200: #141414;
   --color-zinc-100: #111111;
 
-  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-netflix: "Bebas Neue", sans-serif;
 }
@@ -47,14 +49,14 @@
 @layer base {
   :root,
   .dark {
-    --bg: #FFF3E0;
-    --surface: #FAECD6;
-    --surface-card: #F5E4CA;
+    --bg: #fff3e0;
+    --surface: #faecd6;
+    --surface-card: #f5e4ca;
     --border-subtle: rgba(17, 17, 17, 0.12);
     --border-hover: rgba(215, 38, 56, 0.45);
     --text-primary: #111111;
     --text-secondary: #2c2c2c;
-    --text-label: #D72638;
+    --text-label: #d72638;
     --text-muted: #555555;
     --text-tech: #111111;
     color-scheme: light;
@@ -63,7 +65,7 @@
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
-    background-color: #FFF3E0;
+    background-color: #fff3e0;
   }
 
   body {
@@ -130,10 +132,12 @@
 }
 
 @keyframes caretBlink {
-  0%, 49% {
+  0%,
+  49% {
     opacity: 1;
   }
-  50%, 100% {
+  50%,
+  100% {
     opacity: 0;
   }
 }

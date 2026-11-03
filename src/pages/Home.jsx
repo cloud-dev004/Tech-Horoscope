@@ -3,7 +3,9 @@ import CinematicLanding from "../pages/CinematicLanding";
 
 // ── Below-the-fold: lazy-loaded for performance ──
 const FeaturedProjects = lazy(() => import("../components/ProjectShowcase"));
-const ExperienceTimeline = lazy(() => import("../components/ExperienceTimeline"));
+const ExperienceTimeline = lazy(
+  () => import("../components/ExperienceTimeline"),
+);
 const TechStack = lazy(() => import("../components/TechStack"));
 const EducationCerts = lazy(() => import("../components/EducationCerts"));
 const CTA = lazy(() => import("../components/CTA"));

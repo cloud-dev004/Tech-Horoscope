@@ -24,7 +24,8 @@ const EducationCerts = () => {
             Education &amp; Certifications
           </h2>
           <p className="text-zinc-400 text-base leading-relaxed">
-            Academic qualifications, verified cloud certifications, and technical problem solving.
+            Academic qualifications, verified cloud certifications, and
+            technical problem solving.
           </p>
         </motion.div>
 
@@ -67,9 +68,7 @@ const EducationCerts = () => {
                   <h4 className="text-base font-bold text-zinc-100">
                     {item.degree}
                   </h4>
-                  <p className="text-xs text-zinc-400">
-                    {item.institution}
-                  </p>
+                  <p className="text-xs text-zinc-400">{item.institution}</p>
                 </motion.div>
               ))}
             </div>

@@ -21,7 +21,7 @@
 .ps-card {
   border-radius: 16px;
   overflow: hidden;
-  background: #FAECD6;
+  background: #faecd6;
   border: 1px solid rgba(17, 17, 17, 0.12);
   box-shadow: 0 12px 36px rgba(17, 17, 17, 0.12);
   transition: all 0.3s ease;
@@ -37,7 +37,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background-color: #FAECD6;
+  background-color: #faecd6;
 }
 
 .ps-card__img {
@@ -64,13 +64,17 @@
 .ps-card__image-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 40%, rgba(250, 236, 214, 0.95) 100%);
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(250, 236, 214, 0.95) 100%
+  );
   z-index: 1;
 }
 
 /* ── Card info bar ── */
 .ps-card__info {
-  background: #FAECD6;
+  background: #faecd6;
   border-top: 1px solid rgba(17, 17, 17, 0.08);
   padding: 14px 16px 12px;
   display: flex;
@@ -137,15 +141,15 @@
 }
 
 .ps-card__btn--primary {
-  background: #D72638;
-  color: #FFF3E0;
-  border: 1px solid #D72638;
+  background: #d72638;
+  color: #fff3e0;
+  border: 1px solid #d72638;
 }
 
 .ps-card__btn--primary:hover {
   background: #b81d2d;
   border-color: #b81d2d;
-  color: #FFF3E0;
+  color: #fff3e0;
 }
 
 .ps-card__btn--ghost {
@@ -156,8 +160,8 @@
 
 .ps-card__btn--ghost:hover {
   background: rgba(17, 17, 17, 0.12);
-  border-color: #D72638;
-  color: #D72638;
+  border-color: #d72638;
+  color: #d72638;
 }
 
 .ps-card__tags {
@@ -206,13 +210,23 @@
 }
 
 @keyframes ps-modal-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes ps-modal-scale-in {
-  from { transform: scale(0.95); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .ps-modal__image {

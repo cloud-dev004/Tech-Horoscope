@@ -7,7 +7,8 @@
  */
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://localhost:5000" : "");
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000" : "");
 
 /**
  * Sends the conversation history to the backend and returns the assistant reply.
@@ -31,7 +32,7 @@ export async function sendChatMessage(messages) {
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(
-        errorData.error || `Request failed with status ${response.status}`
+        errorData.error || `Request failed with status ${response.status}`,
       );
     }
 

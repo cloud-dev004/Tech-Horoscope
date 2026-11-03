@@ -33,9 +33,12 @@ class ErrorBoundary extends Component {
           <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 font-mono text-sm">
             !
           </div>
-          <h1 className="text-xl font-bold font-heading">Application Recovery Notice</h1>
+          <h1 className="text-xl font-bold font-heading">
+            Application Recovery Notice
+          </h1>
           <p className="text-sm text-zinc-400 max-w-md">
-            The application intercepted an unexpected runtime exception. You can refresh the session to resume navigation.
+            The application intercepted an unexpected runtime exception. You can
+            refresh the session to resume navigation.
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -51,7 +54,10 @@ class ErrorBoundary extends Component {
 }
 
 const RouteFallback = () => (
-  <div className="w-full min-h-[60vh] flex items-center justify-center" aria-hidden="true">
+  <div
+    className="w-full min-h-[60vh] flex items-center justify-center"
+    aria-hidden="true"
+  >
     <div className="w-5 h-5 border-2 border-amber-400/20 border-t-amber-400 rounded-full animate-spin" />
   </div>
 );

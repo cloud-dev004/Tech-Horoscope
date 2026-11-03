@@ -50,7 +50,6 @@ const Layout = () => {
 
   return (
     <div className="min-h-[100dvh] flex flex-col overflow-x-hidden w-full relative z-10 bg-[#FFF3E0] text-[#111111]">
-
       {/* ── Animated Navbar ─────────────────────────────────────────────────── */}
       <motion.header
         initial={prefersReducedMotion ? false : { y: -64, opacity: 0 }}
@@ -64,7 +63,6 @@ const Layout = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
-
             {/* Logo mark */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
@@ -95,7 +93,10 @@ const Layout = () => {
             </motion.div>
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+            <nav
+              className="hidden lg:flex items-center gap-1"
+              aria-label="Main Navigation"
+            >
               {navLinks.map((link, idx) => {
                 const isHash = link.to.includes("#");
                 const hashName = isHash ? link.to.split("#")[1] : "";
@@ -106,9 +107,15 @@ const Layout = () => {
                 return (
                   <motion.div
                     key={link.to}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: -8 }
+                    }
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.38, delay: 0.15 + idx * 0.05, ease: "easeOut" }}
+                    transition={{
+                      duration: 0.38,
+                      delay: 0.15 + idx * 0.05,
+                      ease: "easeOut",
+                    }}
                   >
                     <Link
                       to={link.to}
@@ -124,14 +131,19 @@ const Layout = () => {
                 );
               })}
 
-              <div className="h-4 w-[1px] bg-[#111111]/15 mx-1.5" aria-hidden="true" />
+              <div
+                className="h-4 w-[1px] bg-[#111111]/15 mx-1.5"
+                aria-hidden="true"
+              />
 
               {/* GitHub Link */}
               <motion.a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }
+                }
                 animate={{ opacity: 1, scale: 1 }}
                 className="p-1.5 rounded-lg text-[#333333] hover:text-[#D72638] hover:bg-black/5 transition-colors"
                 aria-label="GitHub Profile"
@@ -144,7 +156,9 @@ const Layout = () => {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }
+                }
                 animate={{ opacity: 1, scale: 1 }}
                 className="p-1.5 rounded-lg text-[#333333] hover:text-[#D72638] hover:bg-black/5 transition-colors"
                 aria-label="LinkedIn Profile"
@@ -152,11 +166,16 @@ const Layout = () => {
                 <Linkedin className="w-4 h-4" />
               </motion.a>
 
-              <div className="h-4 w-[1px] bg-[#111111]/15 mx-1" aria-hidden="true" />
+              <div
+                className="h-4 w-[1px] bg-[#111111]/15 mx-1"
+                aria-hidden="true"
+              />
 
               {/* Download Resume Button */}
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }
+                }
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.38, delay: 0.42, ease: "easeOut" }}
               >
@@ -174,7 +193,9 @@ const Layout = () => {
 
               {/* Cinematic Mode Trigger */}
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }
+                }
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.38, delay: 0.46, ease: "easeOut" }}
               >
@@ -209,7 +230,9 @@ const Layout = () => {
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 whileTap={{ scale: 0.92 }}
                 className="p-2 text-[#111111] hover:text-[#D72638] rounded-lg border border-black/10 bg-white/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D72638] transition-colors"
-                aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-label={
+                  isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+                }
                 aria-expanded={isMenuOpen}
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -255,9 +278,15 @@ const Layout = () => {
                 {navLinks.map((link, idx) => (
                   <motion.div
                     key={link.to}
-                    initial={prefersReducedMotion ? false : { opacity: 0, x: -12 }}
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: -12 }
+                    }
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.04, duration: 0.2, ease: "easeOut" }}
+                    transition={{
+                      delay: idx * 0.04,
+                      duration: 0.2,
+                      ease: "easeOut",
+                    }}
                   >
                     <Link
                       to={link.to}

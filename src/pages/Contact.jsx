@@ -18,7 +18,9 @@ const Contact = () => {
           Get in Touch
         </h1>
         <p className="text-zinc-400 text-base md:text-lg leading-relaxed">
-          I am actively looking for full-time Full Stack Developer roles in India (hybrid/on-site) and remote. Reach out via email, phone, or the form below.
+          I am actively looking for full-time Full Stack Developer roles in
+          India (hybrid/on-site) and remote. Reach out via email, phone, or the
+          form below.
         </p>
       </motion.div>
 
@@ -37,7 +39,9 @@ const Contact = () => {
               <div className="p-2 rounded-lg bg-zinc-800/80 text-amber-400 group-hover:bg-amber-400 group-hover:text-zinc-950 transition-colors">
                 <Mail size={18} />
               </div>
-              <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">Email</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">
+                Email
+              </span>
             </div>
             <p className="text-sm font-mono text-zinc-200 group-hover:text-amber-400 transition-colors break-all">
               {personalInfo.email}
@@ -52,7 +56,9 @@ const Contact = () => {
               <div className="p-2 rounded-lg bg-zinc-800/80 text-amber-400 group-hover:bg-amber-400 group-hover:text-zinc-950 transition-colors">
                 <Smartphone size={18} />
               </div>
-              <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">Phone</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">
+                Phone
+              </span>
             </div>
             <p className="text-sm font-mono text-zinc-200 group-hover:text-amber-400 transition-colors">
               {personalInfo.phone}
@@ -62,7 +68,8 @@ const Contact = () => {
           <div className="p-5 rounded-xl bg-zinc-900/40 border border-zinc-800/60 text-xs text-zinc-400 space-y-2">
             <div className="text-zinc-300 font-medium">Availability</div>
             <p className="leading-relaxed">
-              Based in India (IST / UTC+5:30). Open to roles across India (hybrid/on-site) and remote opportunities.
+              Based in India (IST / UTC+5:30). Open to roles across India
+              (hybrid/on-site) and remote opportunities.
             </p>
           </div>
         </motion.div>

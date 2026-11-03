@@ -18,7 +18,9 @@ const CTA = () => {
       {/* Subtle ambient red glow behind CTA */}
       <div
         className="absolute w-[500px] h-[300px] rounded-full opacity-[0.12] blur-3xl pointer-events-none"
-        style={{ background: "radial-gradient(circle, #D72638 0%, transparent 70%)" }}
+        style={{
+          background: "radial-gradient(circle, #D72638 0%, transparent 70%)",
+        }}
         aria-hidden="true"
       />
 
@@ -35,7 +37,9 @@ const CTA = () => {
         </h2>
 
         <p className="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
-          I am actively looking for full-time Full Stack Developer roles in India (hybrid/on-site) and remote. Feel free to reach out directly or check out my resume.
+          I am actively looking for full-time Full Stack Developer roles in
+          India (hybrid/on-site) and remote. Feel free to reach out directly or
+          check out my resume.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-4">

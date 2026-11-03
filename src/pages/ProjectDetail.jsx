@@ -17,7 +17,10 @@ const ProjectDetail = () => {
         to="/projects"
         className="inline-flex items-center gap-2 text-sm font-mono text-zinc-400 hover:text-amber-400 transition-colors mb-8 group"
       >
-        <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
+        <ArrowLeft
+          size={16}
+          className="transition-transform group-hover:-translate-x-1"
+        />
         <span>Back to all projects</span>
       </Link>
 
@@ -67,11 +70,15 @@ const ProjectDetail = () => {
           className="space-y-5 bg-zinc-900/60 backdrop-blur-sm p-6 rounded-xl border border-zinc-800/80 h-fit"
         >
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1">My Role</h4>
+            <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1">
+              My Role
+            </h4>
             <p className="font-medium text-sm text-zinc-200">{project.role}</p>
           </div>
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1">Year</h4>
+            <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1">
+              Year
+            </h4>
             <p className="font-mono text-sm text-zinc-300">{project.year}</p>
           </div>
 
@@ -111,8 +118,12 @@ const ProjectDetail = () => {
           viewport={{ once: true }}
           className="space-y-3"
         >
-          <div className="text-xs font-mono uppercase tracking-widest text-amber-400">Problem</div>
-          <h2 className="text-2xl font-bold font-heading text-zinc-100">The Problem</h2>
+          <div className="text-xs font-mono uppercase tracking-widest text-amber-400">
+            Problem
+          </div>
+          <h2 className="text-2xl font-bold font-heading text-zinc-100">
+            The Problem
+          </h2>
           <p className="text-zinc-400 leading-relaxed text-base md:text-lg">
             {project.challenge}
           </p>
@@ -125,8 +136,12 @@ const ProjectDetail = () => {
           viewport={{ once: true }}
           className="space-y-3"
         >
-          <div className="text-xs font-mono uppercase tracking-widest text-amber-400">Solution</div>
-          <h2 className="text-2xl font-bold font-heading text-zinc-100">Implemented Solution</h2>
+          <div className="text-xs font-mono uppercase tracking-widest text-amber-400">
+            Solution
+          </div>
+          <h2 className="text-2xl font-bold font-heading text-zinc-100">
+            Implemented Solution
+          </h2>
           <p className="text-zinc-400 leading-relaxed text-base md:text-lg">
             {project.solution}
           </p>
@@ -140,12 +155,22 @@ const ProjectDetail = () => {
             viewport={{ once: true }}
             className="space-y-4"
           >
-            <div className="text-xs font-mono uppercase tracking-widest text-amber-400">Features</div>
-            <h2 className="text-2xl font-bold font-heading text-zinc-100">Key Features</h2>
+            <div className="text-xs font-mono uppercase tracking-widest text-amber-400">
+              Features
+            </div>
+            <h2 className="text-2xl font-bold font-heading text-zinc-100">
+              Key Features
+            </h2>
             <ul className="space-y-2.5 list-none pl-0">
               {project.keyFeatures.map((feature, fIdx) => (
-                <li key={fIdx} className="flex items-start gap-3 text-base text-zinc-300 leading-relaxed">
-                  <CheckCircle2 size={18} className="text-amber-400 shrink-0 mt-1" />
+                <li
+                  key={fIdx}
+                  className="flex items-start gap-3 text-base text-zinc-300 leading-relaxed"
+                >
+                  <CheckCircle2
+                    size={18}
+                    className="text-amber-400 shrink-0 mt-1"
+                  />
                   <span>{feature}</span>
                 </li>
               ))}
@@ -160,8 +185,12 @@ const ProjectDetail = () => {
           viewport={{ once: true }}
           className="space-y-3"
         >
-          <div className="text-xs font-mono uppercase tracking-widest text-amber-400">Outcome</div>
-          <h2 className="text-2xl font-bold font-heading text-zinc-100">Project Outcome</h2>
+          <div className="text-xs font-mono uppercase tracking-widest text-amber-400">
+            Outcome
+          </div>
+          <h2 className="text-2xl font-bold font-heading text-zinc-100">
+            Project Outcome
+          </h2>
           <p className="text-zinc-400 leading-relaxed text-base md:text-lg">
             {project.outcome}
           </p>
@@ -174,8 +203,12 @@ const ProjectDetail = () => {
           viewport={{ once: true }}
           className="space-y-4 pt-8 border-t border-zinc-800/80"
         >
-          <div className="text-xs font-mono uppercase tracking-widest text-amber-400">Tech Stack</div>
-          <h2 className="text-2xl font-bold font-heading text-zinc-100">Technologies Used</h2>
+          <div className="text-xs font-mono uppercase tracking-widest text-amber-400">
+            Tech Stack
+          </div>
+          <h2 className="text-2xl font-bold font-heading text-zinc-100">
+            Technologies Used
+          </h2>
           <div className="flex flex-wrap gap-2 pt-2">
             {project.tags.map((tag) => (
               <span

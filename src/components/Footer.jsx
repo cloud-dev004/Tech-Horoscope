@@ -37,7 +37,8 @@ const Footer = () => {
               <span>{personalInfo.name}</span>
             </Link>
             <p className="text-[#333333] text-sm leading-relaxed max-w-sm">
-              Full Stack Developer with internship experience in MERN stack and AWS cloud deployments.
+              Full Stack Developer with internship experience in MERN stack and
+              AWS cloud deployments.
             </p>
             <div className="pt-2 flex items-center gap-2 font-mono text-xs text-[#555555]">
               <span className="w-2 h-2 rounded-full bg-[#D72638]" />
@@ -79,7 +80,10 @@ const Footer = () => {
                 >
                   <Github className="w-4 h-4 text-[#111111] group-hover:text-[#D72638] transition-colors" />
                   <span>GitHub</span>
-                  <ArrowUpRight size={13} className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight
+                    size={13}
+                    className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
                 </a>
               </li>
               <li>
@@ -91,7 +95,10 @@ const Footer = () => {
                 >
                   <Linkedin className="w-4 h-4 text-[#111111] group-hover:text-[#D72638] transition-colors" />
                   <span>LinkedIn</span>
-                  <ArrowUpRight size={13} className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight
+                    size={13}
+                    className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
                 </a>
               </li>
               <li>
@@ -103,7 +110,10 @@ const Footer = () => {
                 >
                   <FileText className="w-4 h-4 text-[#111111] group-hover:text-[#D72638] transition-colors" />
                   <span>Resume</span>
-                  <ArrowUpRight size={13} className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight
+                    size={13}
+                    className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
                 </a>
               </li>
               <li>
@@ -112,7 +122,9 @@ const Footer = () => {
                   className="inline-flex items-center gap-2 text-[#333333] hover:text-[#D72638] transition-colors group"
                 >
                   <Mail className="w-4 h-4 text-[#111111] group-hover:text-[#D72638] transition-colors" />
-                  <span className="text-xs break-all">{personalInfo.email}</span>
+                  <span className="text-xs break-all">
+                    {personalInfo.email}
+                  </span>
                 </a>
               </li>
             </ul>
@@ -122,11 +134,10 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-[#111111]/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-[#555555]">
           <p>
-            &copy; {new Date().getFullYear()} {personalInfo.name}. Built with React &amp; Tailwind.
+            &copy; {new Date().getFullYear()} {personalInfo.name}. Built with
+            React &amp; Tailwind.
           </p>
-          <p>
-            Open to work &middot; India (hybrid/on-site) &middot; Remote
-          </p>
+          <p>Open to work &middot; India (hybrid/on-site) &middot; Remote</p>
         </div>
       </motion.div>
     </footer>

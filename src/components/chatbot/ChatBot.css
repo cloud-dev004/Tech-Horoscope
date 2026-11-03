@@ -26,7 +26,7 @@
 .chatbot-floating-pill {
   cursor: pointer;
   padding: 8px 16px;
-  background: #FAECD6;
+  background: #faecd6;
   border: 1.5px solid rgba(215, 38, 56, 0.4);
   border-radius: 9999px;
   backdrop-filter: blur(20px);
@@ -42,7 +42,7 @@
 }
 
 .chatbot-floating-pill:hover {
-  border-color: #D72638;
+  border-color: #d72638;
   box-shadow:
     0 12px 32px rgba(17, 17, 17, 0.2),
     0 0 20px rgba(215, 38, 56, 0.25);
@@ -61,7 +61,7 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: #D72638;
+  background: #d72638;
   border: 1px solid rgba(255, 243, 224, 0.4);
   display: flex;
   align-items: center;
@@ -83,7 +83,7 @@
 }
 
 .chatbot-robot-icon {
-  color: #FFF3E0;
+  color: #fff3e0;
   width: 24px;
   height: 24px;
   transition: transform 0.2s ease;
@@ -359,7 +359,9 @@
   border-radius: 12px;
   background: rgba(14, 19, 12, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .chatbot-input-row:focus-within {
@@ -495,7 +497,9 @@
 
 /* ── Animations ───────────────────────────────────────────────────────────── */
 @keyframes typingBounce {
-  0%, 60%, 100% {
+  0%,
+  60%,
+  100% {
     transform: translateY(0);
     opacity: 0.4;
   }
@@ -506,7 +510,8 @@
 }
 
 @keyframes micPulse {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(222, 155, 82, 0.4);
   }
   50% {

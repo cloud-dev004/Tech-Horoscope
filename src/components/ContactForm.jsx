@@ -58,7 +58,9 @@ const ContactForm = () => {
               placeholder="e.g. Linus Torvalds"
             />
             {errors.name && (
-              <p className="text-rose-400 text-xs font-mono">{errors.name.message}</p>
+              <p className="text-rose-400 text-xs font-mono">
+                {errors.name.message}
+              </p>
             )}
           </div>
 
@@ -81,7 +83,9 @@ const ContactForm = () => {
               placeholder="e.g. linus@kernel.org"
             />
             {errors.email && (
-              <p className="text-rose-400 text-xs font-mono">{errors.email.message}</p>
+              <p className="text-rose-400 text-xs font-mono">
+                {errors.email.message}
+              </p>
             )}
           </div>
         </div>
@@ -104,7 +108,9 @@ const ContactForm = () => {
             placeholder="Write your message here..."
           />
           {errors.message && (
-            <p className="text-rose-400 text-xs font-mono">{errors.message.message}</p>
+            <p className="text-rose-400 text-xs font-mono">
+              {errors.message.message}
+            </p>
           )}
         </div>
 

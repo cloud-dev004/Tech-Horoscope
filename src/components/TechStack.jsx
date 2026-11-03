@@ -4,7 +4,8 @@ import { skills } from "../data/profile";
 const DOMAIN_GROUPS = [
   {
     category: "Languages",
-    description: "Core programming languages for application and systems logic.",
+    description:
+      "Core programming languages for application and systems logic.",
     items: skills.languages,
   },
   {
@@ -14,17 +15,20 @@ const DOMAIN_GROUPS = [
   },
   {
     category: "Backend & APIs",
-    description: "RESTful API development, server middleware, and authentication.",
+    description:
+      "RESTful API development, server middleware, and authentication.",
     items: skills.backend,
   },
   {
     category: "Databases",
-    description: "Relational and document databases, data modeling, and queries.",
+    description:
+      "Relational and document databases, data modeling, and queries.",
     items: skills.databases,
   },
   {
     category: "Cloud (AWS)",
-    description: "Deploying and managing web applications and databases on AWS.",
+    description:
+      "Deploying and managing web applications and databases on AWS.",
     items: skills.cloud,
   },
   {
@@ -56,7 +60,8 @@ const TechStack = () => {
             Skills &amp; Technologies
           </h2>
           <p className="text-zinc-400 text-base leading-relaxed">
-            Languages, libraries, databases, and cloud services I use to build full-stack web applications.
+            Languages, libraries, databases, and cloud services I use to build
+            full-stack web applications.
           </p>
         </motion.div>
 

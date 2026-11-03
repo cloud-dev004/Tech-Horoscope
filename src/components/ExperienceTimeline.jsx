@@ -24,7 +24,8 @@ const ExperienceTimeline = () => {
             Work Experience
           </h2>
           <p className="text-zinc-400 text-base leading-relaxed">
-            Professional developer internship experience building full-stack applications and deploying to AWS.
+            Professional developer internship experience building full-stack
+            applications and deploying to AWS.
           </p>
         </motion.div>
 

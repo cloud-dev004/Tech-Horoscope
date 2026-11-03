@@ -1,13 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import {
-  Bot,
-  Send,
-  Mic,
-  MicOff,
-  X,
-  Sparkles,
-} from "lucide-react";
+import { Bot, Send, Mic, MicOff, X, Sparkles } from "lucide-react";
 import { sendChatMessage } from "../../services/chatService.js";
 import "./ChatBot.css";
 
@@ -65,7 +58,7 @@ function renderMarkdown(text) {
         {listBuffer.map((item, i) => (
           <li key={i}>{renderInline(item)}</li>
         ))}
-      </ul>
+      </ul>,
     );
     listBuffer = [];
   };
@@ -93,13 +86,15 @@ function renderMarkdown(text) {
     if (headingStripped === "") {
       // Blank line - paragraph break (only if not first element)
       if (elements.length > 0) {
-        elements.push(<div key={`br-${keyCounter++}`} className="chatbot-para-break" />);
+        elements.push(
+          <div key={`br-${keyCounter++}`} className="chatbot-para-break" />,
+        );
       }
     } else {
       elements.push(
         <p key={`p-${keyCounter++}`} className="chatbot-para">
           {renderInline(headingStripped)}
-        </p>
+        </p>,
       );
     }
   }
@@ -179,7 +174,6 @@ const ChatBot = () => {
     isNearBottomRef.current = distanceFromBottom <= threshold;
   }, []);
 
-
   /* ── Check Voice Support ────────────────────────────────────────────────── */
   useEffect(() => {
     const SpeechRecognition =
@@ -197,9 +191,15 @@ const ChatBot = () => {
     prevMessagesCountRef.current = messages.length;
 
     if (isNewMessage && isNearBottomRef.current) {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      messagesEndRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
     } else if (isLoading && isNearBottomRef.current) {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      messagesEndRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
     }
   }, [messages, isLoading]);
 
@@ -208,7 +208,10 @@ const ChatBot = () => {
     if (isOpen) {
       setTimeout(() => {
         textareaRef.current?.focus();
-        messagesEndRef.current?.scrollIntoView({ behavior: "auto", block: "nearest" });
+        messagesEndRef.current?.scrollIntoView({
+          behavior: "auto",
+          block: "nearest",
+        });
       }, 300);
     }
   }, [isOpen]);
@@ -232,18 +235,21 @@ const ChatBot = () => {
       try {
         // Only send user/assistant messages to the backend (exclude greeting)
         const historyToSend = updatedMessages.filter(
-          (m) => m.role === "user" || m.role === "assistant"
+          (m) => m.role === "user" || m.role === "assistant",
         );
         const reply = await sendChatMessage(historyToSend);
         setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
       } catch (err) {
-        setError(err.message || "Sorry, I couldn't process that right now. Please try again.");
+        setError(
+          err.message ||
+            "Sorry, I couldn't process that right now. Please try again.",
+        );
       } finally {
         setIsLoading(false);
         setTimeout(() => textareaRef.current?.focus(), 50);
       }
     },
-    [inputValue, isLoading, messages]
+    [inputValue, isLoading, messages],
   );
 
   /* ── Keyboard Handler ────────────────────────────────────────────────────── */
@@ -254,7 +260,7 @@ const ChatBot = () => {
         handleSend();
       }
     },
-    [handleSend]
+    [handleSend],
   );
 
   /* ── Voice Input ─────────────────────────────────────────────────────────── */
@@ -263,7 +269,9 @@ const ChatBot = () => {
       window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      setError("Voice input isn't supported in this browser. You can still type your question.");
+      setError(
+        "Voice input isn't supported in this browser. You can still type your question.",
+      );
       return;
     }
 
@@ -301,11 +309,15 @@ const ChatBot = () => {
         setIsListening(false);
         setVoiceStatus("");
         if (event.error === "not-allowed") {
-          setError("Microphone access was denied. Please allow microphone access in your browser settings.");
+          setError(
+            "Microphone access was denied. Please allow microphone access in your browser settings.",
+          );
         } else if (event.error === "no-speech") {
           setError("No speech detected. Please try again.");
         } else {
-          setError("Voice recognition encountered an error. Please try typing instead.");
+          setError(
+            "Voice recognition encountered an error. Please try typing instead.",
+          );
         }
       };
 
@@ -377,7 +389,9 @@ const ChatBot = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
             >
-              <span className="chatbot-floating-pill-text">Ask Portfolio AI</span>
+              <span className="chatbot-floating-pill-text">
+                Ask Portfolio AI
+              </span>
             </motion.div>
 
             {/* Robot Face Trigger Button */}
@@ -440,8 +454,12 @@ const ChatBot = () => {
                   <Sparkles size={16} className="chatbot-icon" />
                 </div>
                 <div>
-                  <div className="chatbot-header-name">Portfolio Engineering Assistant</div>
-                  <div className="chatbot-header-sub">Direct model query interface</div>
+                  <div className="chatbot-header-name">
+                    Portfolio Engineering Assistant
+                  </div>
+                  <div className="chatbot-header-sub">
+                    Direct model query interface
+                  </div>
                 </div>
               </div>
               <button
@@ -565,8 +583,20 @@ const ChatBot = () => {
                   className={`chatbot-input-btn chatbot-mic-btn${isListening ? " chatbot-mic-btn--active" : ""}`}
                   onClick={toggleVoice}
                   disabled={isLoading}
-                  aria-label={isListening ? "Stop voice input" : voiceSupported ? "Start voice input" : "Voice input not supported"}
-                  title={voiceSupported ? (isListening ? "Stop listening" : "Start voice input") : "Voice not supported in this browser"}
+                  aria-label={
+                    isListening
+                      ? "Stop voice input"
+                      : voiceSupported
+                        ? "Start voice input"
+                        : "Voice input not supported"
+                  }
+                  title={
+                    voiceSupported
+                      ? isListening
+                        ? "Stop listening"
+                        : "Start voice input"
+                      : "Voice not supported in this browser"
+                  }
                 >
                   {isListening ? <MicOff size={15} /> : <Mic size={15} />}
                 </button>
