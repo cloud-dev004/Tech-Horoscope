@@ -52,9 +52,9 @@ const Layout = () => {
     <div className="min-h-[100dvh] flex flex-col overflow-x-hidden w-full relative z-10 bg-[#FFF3E0] text-[#111111]">
       {/* ── Animated Navbar ─────────────────────────────────────────────────── */}
       <motion.header
-        initial={prefersReducedMotion ? false : { y: -64, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        initial={prefersReducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? "bg-[#FFF3E0]/90 backdrop-blur-xl border-b border-[#D72638]/15 shadow-[0_4px_24px_rgba(215,38,56,0.08)]"
@@ -65,9 +65,9 @@ const Layout = () => {
           <div className="flex justify-between h-16 items-center">
             {/* Logo mark */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.05, ease: "easeOut" }}
             >
               <Link
                 to="/"
@@ -108,12 +108,12 @@ const Layout = () => {
                   <motion.div
                     key={link.to}
                     initial={
-                      prefersReducedMotion ? false : { opacity: 0, y: -8 }
+                      prefersReducedMotion ? false : { opacity: 0 }
                     }
-                    animate={{ opacity: 1, y: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{
-                      duration: 0.38,
-                      delay: 0.15 + idx * 0.05,
+                      duration: 0.25,
+                      delay: 0.05 + idx * 0.03,
                       ease: "easeOut",
                     }}
                   >
@@ -142,9 +142,10 @@ const Layout = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }
+                  prefersReducedMotion ? false : { opacity: 0 }
                 }
-                animate={{ opacity: 1, scale: 1 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.25, delay: 0.2 }}
                 className="p-1.5 rounded-lg text-[#333333] hover:text-[#D72638] hover:bg-black/5 transition-colors"
                 aria-label="GitHub Profile"
               >
@@ -157,9 +158,10 @@ const Layout = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }
+                  prefersReducedMotion ? false : { opacity: 0 }
                 }
-                animate={{ opacity: 1, scale: 1 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.25, delay: 0.24 }}
                 className="p-1.5 rounded-lg text-[#333333] hover:text-[#D72638] hover:bg-black/5 transition-colors"
                 aria-label="LinkedIn Profile"
               >
@@ -174,10 +176,10 @@ const Layout = () => {
               {/* Download Resume Button */}
               <motion.div
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }
+                  prefersReducedMotion ? false : { opacity: 0 }
                 }
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.38, delay: 0.42, ease: "easeOut" }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.25, delay: 0.28, ease: "easeOut" }}
               >
                 <a
                   href={personalInfo.resumeUrl}
@@ -194,10 +196,10 @@ const Layout = () => {
               {/* Cinematic Mode Trigger */}
               <motion.div
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }
+                  prefersReducedMotion ? false : { opacity: 0 }
                 }
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.38, delay: 0.46, ease: "easeOut" }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.25, delay: 0.32, ease: "easeOut" }}
               >
                 <Link
                   to="/cinematic"
