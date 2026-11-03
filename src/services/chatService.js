@@ -1,13 +1,13 @@
-﻿/**
+/**
  * chatService.js
  *
  * Frontend API client for the portfolio chatbot.
- * This file ONLY communicates with the backend — it never calls Groq directly.
+ * This file ONLY communicates with the backend - it never calls Groq directly.
  * The Groq API key lives exclusively on the server.
  */
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+  import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://localhost:5000" : "");
 
 /**
  * Sends the conversation history to the backend and returns the assistant reply.

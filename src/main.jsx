@@ -8,7 +8,7 @@ import Lenis from "lenis";
 // autoRaf: true  → Lenis drives its own RAF loop, no manual raf() call needed.
 // smoothWheel    → smooth wheel physics on desktop.
 // lerp           → 0.08 gives a subtle, premium deceleration feel.
-// Framer Motion's useScroll reads native scrollY which Lenis keeps in sync — no conflicts.
+// Framer Motion's useScroll reads native scrollY which Lenis keeps in sync - no conflicts.
 const lenis = new Lenis({
   autoRaf: true,
   smoothWheel: true,

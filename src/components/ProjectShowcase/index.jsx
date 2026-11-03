@@ -1,107 +1,15 @@
-import { useState, useEffect, useCallback, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useCallback } from "react";
+import { Link } from "react-router-dom";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 import "./ProjectShowcase.css";
 import { projects as PROJECTS } from "../../data/projects";
 
-/* ─────────────────────────── COMPONENT ─────────────────────────── */
+const featuredProjects = PROJECTS.filter((p) => !p.isMoreProject);
+const moreProjects = PROJECTS.filter((p) => p.isMoreProject);
+
 const ProjectShowcase = () => {
-  const [active, setActive] = useState(0);
   const [modalProject, setModalProject] = useState(null);
-  const [isMobile, setIsMobile] = useState(false);
-  const navigating = useRef(false);
-  const cardAreaRef = useRef(null);
-  const wheelAcc = useRef(0);
-  const dragX = useRef(null);
-  const total = PROJECTS.length;
-
-  /* Detect mobile */
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  /* Throttled navigate */
-  const go = useCallback(
-    (dir) => {
-      if (navigating.current) return;
-      const next = active + dir;
-      if (next < 0 || next >= total) return;
-      navigating.current = true;
-      setActive(next);
-      setTimeout(() => {
-        navigating.current = false;
-      }, 600);
-    },
-    [active, total],
-  );
-
-  const goTo = useCallback(
-    (idx) => {
-      if (navigating.current || idx === active) return;
-      navigating.current = true;
-      setActive(idx);
-      setTimeout(() => {
-        navigating.current = false;
-      }, 600);
-    },
-    [active],
-  );
-
-  /* ── Wheel / Mouse Scroll on Cards Area ── */
-  useEffect(() => {
-    const el = cardAreaRef.current;
-    if (!el) return;
-
-    const onWheel = (e) => {
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      const goingRight = delta > 0;
-      const goingLeft = delta < 0;
-
-      const atStart = active === 0 && goingLeft;
-      const atEnd = active === total - 1 && goingRight;
-
-      if (!atStart && !atEnd) {
-        // Strictly prevent default to avoid vertical scroll jumping
-        e.preventDefault();
-        e.stopPropagation();
-      } else {
-        wheelAcc.current = 0;
-        return;
-      }
-
-      wheelAcc.current += delta;
-      if (Math.abs(wheelAcc.current) >= 60) {
-        go(wheelAcc.current > 0 ? 1 : -1);
-        wheelAcc.current = 0;
-      }
-    };
-
-    const onTouchMove = (e) => {
-      // Prevent vertical scrolling while interacting with the cards area
-      e.preventDefault();
-    };
-
-    el.addEventListener("wheel", onWheel, { passive: false });
-    el.addEventListener("touchmove", onTouchMove, { passive: false });
-    return () => {
-      el.removeEventListener("wheel", onWheel);
-      el.removeEventListener("touchmove", onTouchMove);
-    };
-  }, [go, active, total]);
-
-  /* Keyboard navigation — scoped to section focus */
-  const handleKeyDown = useCallback(
-    (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-      if (e.key === "ArrowLeft")  { e.preventDefault(); go(-1); }
-    },
-    [go],
-  );
 
   const openModal = useCallback((project) => setModalProject(project), []);
   const closeModal = useCallback(() => setModalProject(null), []);
@@ -109,166 +17,99 @@ const ProjectShowcase = () => {
   return (
     <>
       <section
-        className="ps-section py-12"
-        tabIndex={0}
-        role="region"
-        aria-label="Project showcase"
-        onKeyDown={handleKeyDown}
+        id="projects"
+        className="ps-section py-16 sm:py-24 border-t border-white/[0.06]"
+        style={{ minHeight: "auto" }}
+        aria-label="Selected engineering projects"
       >
-        {/* Ambient glow */}
-        <div className="ps-ambient" aria-hidden="true" />
-
-        {/* ── Top Header & Carousel Container ── */}
-        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
-          {/* ── Header ── */}
-          <div className="w-full flex flex-col items-center text-center gap-3 mb-12">
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div
-                style={{
-                  height: 1,
-                  width: 32,
-                  background: "rgba(197, 163, 255,0.5)",
-                }}
-              />
-              <span
-                style={{
-                  color: "var(--color-primary)",
-                  fontWeight: 500,
-                  fontSize: "0.75rem",
-                }}
-              >
-                Featured Projects
-              </span>
-              <div
-                style={{
-                  height: 1,
-                  width: 32,
-                  background: "rgba(197, 163, 255,0.5)",
-                }}
-              />
-            </div>
-
-            <h2
-              style={{
-                margin: 0,
-                fontFamily: "var(--font-heading)",
-                fontWeight: 700,
-                fontSize: "clamp(2rem, 4vw, 3rem)",
-                color: "var(--text-primary)",
-                lineHeight: 1.1,
-              }}
-            >
-              My Recent Work
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+          {/* Section Header */}
+          <div className="w-full flex flex-col items-center text-center gap-3 mb-12 sm:mb-16 max-w-2xl mx-auto">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-100">
+              Featured Projects
             </h2>
-
-            <p
-              style={{
-                margin: 0,
-                color: "var(--text-secondary)",
-                fontWeight: 300,
-                fontSize: "clamp(0.85rem, 1.2vw, 1rem)",
-                lineHeight: 1.6,
-                maxWidth: "600px",
-              }}
-            >
-              A selection of projects I've built using modern technologies.
+            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+              Full-stack applications built with MERN, Flask, and AWS.
             </p>
           </div>
 
-          {/* ── Project Carousel ── */}
-          <div className="w-full flex flex-col items-center min-w-0">
-            {/* ── Cards Stage ── */}
-            <div
-              className="ps-stage"
-              style={{ minHeight: "480px", width: "100%" }}
-            >
-              {/* Left nav arrow */}
-              <button
-                className="ps-nav-btn ps-nav-btn--prev"
-                onClick={() => go(-1)}
-                disabled={active === 0}
-                aria-label="Previous project"
-              >
-                <ChevronLeft size={20} />
-              </button>
+          {/* Featured Projects Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {featuredProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onOpenModal={openModal}
+              />
+            ))}
+          </div>
 
-              {/* Perspective & Card Container with Drag & Wheel handlers */}
-              <div
-                ref={cardAreaRef}
-                className="ps-perspective"
-                style={{ cursor: "grab" }}
-                onMouseDown={(e) => {
-                  dragX.current = e.clientX;
-                }}
-                onMouseUp={(e) => {
-                  if (dragX.current === null) return;
-                  const delta = dragX.current - e.clientX;
-                  if (Math.abs(delta) > 40) go(delta > 0 ? 1 : -1);
-                  dragX.current = null;
-                }}
-                onMouseLeave={() => {
-                  dragX.current = null;
-                }}
-                onTouchStart={(e) => {
-                  dragX.current = e.touches[0].clientX;
-                }}
-                onTouchEnd={(e) => {
-                  if (dragX.current === null) return;
-                  const delta = dragX.current - e.changedTouches[0].clientX;
-                  if (Math.abs(delta) > 40) go(delta > 0 ? 1 : -1);
-                  dragX.current = null;
-                }}
-              >
-                {PROJECTS.map((project, i) => {
-                  const offset = i - active;
-                  if (Math.abs(offset) > 2) return null;
-                  return (
-                    <ProjectCard
-                      key={project.id}
-                      project={project}
-                      offset={offset}
-                      isMobile={isMobile}
-                      onOpenModal={openModal}
-                    />
-                  );
-                })}
-              </div>
-
-              {/* Right nav arrow */}
-              <button
-                className="ps-nav-btn ps-nav-btn--next"
-                onClick={() => go(1)}
-                disabled={active === total - 1}
-                aria-label="Next project"
-              >
-                <ChevronRight size={20} />
-              </button>
-            </div>
-
-            {/* ── Bottom dots ── */}
-            <div className="ps-controls mt-2">
-              <div
-                className="ps-dots"
-                role="tablist"
-                aria-label="Project navigation"
-              >
-                {PROJECTS.map((_, i) => (
-                  <button
-                    key={i}
-                    className={`ps-dot${i === active ? " ps-dot--active" : " ps-dot--inactive"}`}
-                    onClick={() => goTo(i)}
-                    aria-label={`Go to project ${i + 1}`}
-                    aria-selected={i === active}
-                    role="tab"
-                  />
+          {/* More Projects */}
+          {moreProjects.length > 0 && (
+            <div className="mt-16">
+              <h3 className="text-xl font-semibold text-zinc-300 mb-6">
+                More Projects
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {moreProjects.map((project) => (
+                  <div
+                    key={project.id}
+                    className="p-5 rounded-xl bg-zinc-900/40 border border-white/[0.06] hover:border-amber-400/25 transition-all duration-200 flex flex-col gap-3"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h4 className="text-base font-semibold text-zinc-100 truncate">
+                          {project.title}
+                        </h4>
+                        <p className="text-sm text-zinc-400 mt-1 leading-relaxed line-clamp-2">
+                          {project.description}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tags.slice(0, 4).map((tag) => (
+                        <span key={tag} className="ps-card__tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex gap-2 flex-wrap pt-1">
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="ps-card__btn ps-card__btn--ghost"
+                      >
+                        Case Study
+                      </Link>
+                      {project.liveUrl && project.liveUrl !== "#" && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ps-card__btn ps-card__btn--primary"
+                        >
+                          Live
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ps-card__btn ps-card__btn--ghost"
+                        >
+                          Code
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
-      {/* ── Modal ── */}
+      {/* Case Study Modal */}
       {modalProject && (
         <ProjectModal project={modalProject} onClose={closeModal} />
       )}

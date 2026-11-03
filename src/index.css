@@ -1,59 +1,85 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #C5A3FF; /* Lavender Mist */
-  --color-primary-hover: #A884E6; /* Dark Lavender */
+  /* ── Cream Background, Red Foreground, Black Highlights Design System ── */
+  --color-primary: #D72638; /* Cinematic Red */
+  --color-primary-hover: #b81d2d;
+  --color-accent: #D72638;
+  --color-cream: #FFF3E0; /* Warm Cream */
+  --color-red-main: #D72638;
+  --color-black-main: #111111;
 
-  --color-accent: #06b6d4; /* Teal/Cyan */
-  --color-orange: #C5A3FF; /* Lavender Mist (renamed semantically) */
+  --color-bg-dark: #FFF3E0;
+  --color-surface-dark: #FAECD6;
+  --color-surface-card: #F5E4CA;
+  --color-border-subtle: rgba(17, 17, 17, 0.12);
+  --color-border-hover: rgba(215, 38, 56, 0.45);
 
-  --color-bg-dark: #0a0a0b;
-  --color-surface-dark: #2D2D2D; /* Charcoal */
-  --color-text-dark-primary: #FFF9FA; /* Primary Text */
-  --color-text-dark-secondary: #d9d9d9;
-  --color-text-dark-label: #FFF9FA; /* Primary Text */
-  --color-text-dark-muted: #b8b8b8;
-  --color-text-dark-tech: #FFF9FA; /* Primary Text */
+  --color-text-dark-primary: #111111;
+  --color-text-dark-secondary: #2c2c2c;
+  --color-text-dark-label: #D72638;
+  --color-text-dark-muted: #555555;
+  --color-text-dark-tech: #111111;
 
-  --color-bg-light: #fafafa;
-  --color-surface-light: #f4f4f5;
-  --color-text-light-primary: #18181b;
-  --color-text-light-secondary: #52525b;
+  /* Semantic mappings for utility classes */
+  --color-amber-400: #D72638;
+  --color-amber-300: #e8384b;
+  --color-amber-500: #b81d2d;
+  --color-amber-600: #9e1423;
 
-  --font-heading: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --color-zinc-950: #FFF3E0;
+  --color-zinc-900: #FAECD6;
+  --color-zinc-800: #F3DEC2;
+  --color-zinc-700: #EAD0AE;
+  --color-zinc-600: #555555;
+  --color-zinc-500: #333333;
+  --color-zinc-400: #222222;
+  --color-zinc-300: #1a1a1a;
+  --color-zinc-200: #141414;
+  --color-zinc-100: #111111;
+
+  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --font-netflix: "Bebas Neue", sans-serif;
 }
 
 @layer base {
   :root,
   .dark {
-    --bg: var(--color-bg-dark);
-    --surface: var(--color-surface-dark);
-    --text-primary: var(--color-text-dark-primary);
-    --text-secondary: var(--color-text-dark-secondary);
-    --text-label: var(--color-text-dark-label);
-    --text-muted: var(--color-text-dark-muted);
-    --text-tech: var(--color-text-dark-tech);
-    color-scheme: dark;
+    --bg: #FFF3E0;
+    --surface: #FAECD6;
+    --surface-card: #F5E4CA;
+    --border-subtle: rgba(17, 17, 17, 0.12);
+    --border-hover: rgba(215, 38, 56, 0.45);
+    --text-primary: #111111;
+    --text-secondary: #2c2c2c;
+    --text-label: #D72638;
+    --text-muted: #555555;
+    --text-tech: #111111;
+    color-scheme: light;
   }
 
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    background-color: #FFF3E0;
   }
 
   body {
-    @apply bg-[var(--bg)] text-[var(--text-primary)] antialiased transition-colors duration-300;
+    background-color: var(--bg);
+    color: var(--text-primary);
     font-family: var(--font-body);
     overflow-x: hidden;
     width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Global focus rings for accessibility */
+  /* Global high-visibility focus rings */
   *:focus-visible {
     outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
+    outline-offset: 3px;
   }
 
   h1,
@@ -63,5 +89,62 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom text selection */
+  ::selection {
+    background-color: rgba(222, 155, 82, 0.28);
+    color: #faf5e4;
+  }
+
+  /* Global organic dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e130c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #24301f;
+    border-radius: 4px;
+    border: 2px solid #0e130c;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #36462e;
+  }
+}
+
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

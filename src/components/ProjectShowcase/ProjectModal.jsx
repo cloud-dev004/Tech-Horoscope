@@ -27,27 +27,29 @@ const ProjectModal = ({ project, onClose }) => {
       }}
       role="dialog"
       aria-modal="true"
-      aria-label={`${project.title} — project details`}
+      aria-label={`${project.title} - project details`}
     >
       <div className="ps-modal">
-        {/* Close */}
+        {/* Close button */}
         <button
           className="ps-modal__close"
           onClick={onClose}
-          aria-label="Close modal"
+          aria-label="Close modal dialog"
         >
-          <X size={16} />
+          <X size={18} />
         </button>
 
-        {/* Image */}
-        <img
-          src={project.image}
-          alt={project.title}
-          className="ps-modal__image"
-          loading="lazy"
-        />
+        {/* Thumbnail */}
+        <div className="w-full bg-zinc-950 overflow-hidden rounded-t-2xl">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="ps-modal__image"
+            loading="lazy"
+          />
+        </div>
 
-        {/* Body */}
+        {/* Content Body */}
         <div className="ps-modal__body">
           <h2 className="ps-modal__title">{project.title}</h2>
           <p className="ps-modal__desc">{project.description}</p>
@@ -62,16 +64,18 @@ const ProjectModal = ({ project, onClose }) => {
           </div>
 
           {/* Action buttons */}
-          <div className="ps-modal__actions">
-            <a
-              href={project.liveUrl || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ps-card__btn ps-card__btn--primary"
-            >
-              <ExternalLink size={13} />
-              View Project
-            </a>
+          <div className="ps-modal__actions pt-2">
+            {project.liveUrl && project.liveUrl !== "#" ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ps-card__btn ps-card__btn--primary"
+              >
+                <ExternalLink size={14} />
+                <span>Live Application</span>
+              </a>
+            ) : null}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
@@ -79,8 +83,8 @@ const ProjectModal = ({ project, onClose }) => {
                 rel="noopener noreferrer"
                 className="ps-card__btn ps-card__btn--ghost"
               >
-                <GitBranch size={13} />
-                GitHub
+                <GitBranch size={14} />
+                <span>Source Code</span>
               </a>
             )}
           </div>

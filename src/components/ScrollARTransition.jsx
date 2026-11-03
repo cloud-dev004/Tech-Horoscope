@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 /**
- * ScrollARTransition — Premium Parallax 3D Perspective Bridge
+ * ScrollARTransition - Premium Parallax 3D Perspective Bridge
  * Creates a smooth, immersive scroll-triggered spatial transition between Hero and About.
  * Includes:
  * 1. 3D Grid floor tilting in perspective as scroll progress changes.
@@ -81,7 +81,7 @@ const ScrollARTransition = () => {
       style={{ height: "20px" }}
       aria-hidden="true"
     >
-      {/* ── Parallax Glow Orb — Orange ── */}
+      {/* ── Parallax Glow Orb - Amber ── */}
       <motion.div
         aria-hidden="true"
         className="absolute left-[15%] w-[400px] h-[400px] rounded-full"
@@ -89,12 +89,12 @@ const ScrollARTransition = () => {
           y: orangeY,
           scale: orangeScale,
           background:
-            "radial-gradient(circle, rgba(197, 163, 255,0.13) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%)",
           filter: "blur(30px)",
         }}
       />
 
-      {/* ── Parallax Glow Orb — Cyan ── */}
+      {/* ── Parallax Glow Orb - Zinc ── */}
       <motion.div
         aria-hidden="true"
         className="absolute right-[12%] w-[350px] h-[350px] rounded-full"
@@ -102,7 +102,7 @@ const ScrollARTransition = () => {
           y: cyanY,
           scale: cyanScale,
           background:
-            "radial-gradient(circle, rgba(6,182,212,0.11) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%)",
           filter: "blur(26px)",
         }}
       />
@@ -133,7 +133,7 @@ const ScrollARTransition = () => {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="0.5"
-                  className="text-[#FFF9FA]/10 dark:text-[#FFF9FA]/5"
+                  className="text-white/5"
                 />
               </pattern>
             </defs>
@@ -146,37 +146,37 @@ const ScrollARTransition = () => {
       <div className="absolute inset-0 flex items-center justify-center">
         <motion.div
           style={{ scale: sonarScale1, opacity: sonarOpacity1 }}
-          className="w-[240px] h-[240px] rounded-full border border-dashed border-[#C5A3FF]/30 flex items-center justify-center"
+          className="w-[240px] h-[240px] rounded-full border border-dashed border-amber-500/20 flex items-center justify-center"
         >
-          <div className="w-[85%] h-[85%] rounded-full border border-dotted border-[#06b6d4]/20" />
+          <div className="w-[85%] h-[85%] rounded-full border border-dotted border-white/10" />
         </motion.div>
       </div>
 
       <div className="absolute inset-0 flex items-center justify-center">
         <motion.div
           style={{ scale: sonarScale2, opacity: sonarOpacity2 }}
-          className="w-[200px] h-[200px] rounded-full border border-[#06b6d4]/25 flex items-center justify-center"
+          className="w-[200px] h-[200px] rounded-full border border-white/10 flex items-center justify-center"
         >
-          <div className="w-[80%] h-[80%] rounded-full border border-[#C5A3FF]/15" />
+          <div className="w-[80%] h-[80%] rounded-full border border-amber-500/15" />
         </motion.div>
       </div>
 
       {/* ── Parallax Floating Coordinate Nodes (+) ── */}
       <motion.div
         style={{ y: node1Y, opacity: nodeOpacity }}
-        className="absolute left-[30%] text-[14px] text-[#C5A3FF]/40 font-mono"
+        className="absolute left-[30%] text-[14px] text-amber-500/40 font-mono"
       >
         +
       </motion.div>
       <motion.div
         style={{ y: node2Y, opacity: nodeOpacity }}
-        className="absolute right-[28%] text-[16px] text-[#06b6d4]/45 font-mono"
+        className="absolute right-[28%] text-[16px] text-zinc-500/40 font-mono"
       >
         +
       </motion.div>
       <motion.div
         style={{ y: node3Y, opacity: nodeOpacity }}
-        className="absolute left-[45%] text-[13px] text-[#FFF9FA]/20 font-mono"
+        className="absolute left-[45%] text-[13px] text-white/20 font-mono"
       >
         +
       </motion.div>

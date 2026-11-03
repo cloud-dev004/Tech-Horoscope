@@ -1,160 +1,111 @@
 import { memo } from "react";
-import { ExternalLink, GitBranch, Play } from "lucide-react";
+import { ExternalLink, GitBranch, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
-/**
- * 3D fan position lookup.
- * offset = cardIndex - activeIndex
- */
-function getCardStyle(offset, isMobile) {
-  const abs = Math.abs(offset);
-  const sign = offset > 0 ? 1 : -1;
+const ProjectCard = memo(({ project, onOpenModal }) => {
+  const hasLive = project.liveUrl && project.liveUrl !== "#";
+  const hasGithub = project.githubUrl && project.githubUrl !== "#";
 
-  if (abs === 0) {
-    return {
-      translateX: 0,
-      translateZ: 0,
-      rotateY: 0,
-      scale: 1,
-      opacity: 1,
-      zIndex: 30,
-      pointerEvents: "auto",
-    };
-  }
-  if (abs === 1) {
-    return {
-      translateX: isMobile ? sign * 160 : sign * 220,
-      translateZ: -80,
-      rotateY: sign * -18,
-      scale: isMobile ? 0.8 : 0.85,
-      opacity: isMobile ? 0.4 : 0.65,
-      zIndex: 20,
-      pointerEvents: "none",
-    };
-  }
-  if (abs === 2) {
-    return {
-      translateX: isMobile ? sign * 260 : sign * 380,
-      translateZ: -160,
-      rotateY: sign * -32,
-      scale: 0.72,
-      opacity: isMobile ? 0 : 0.38,
-      zIndex: 10,
-      pointerEvents: "none",
-    };
-  }
-  // ±3 or beyond — invisible
-  return {
-    translateX: offset > 0 ? 500 : -500,
-    translateZ: -220,
-    rotateY: sign * -45,
-    scale: 0.6,
-    opacity: 0,
-    zIndex: 0,
-    pointerEvents: "none",
-  };
-}
+  return (
+    <div
+      className="p-6 sm:p-7 rounded-2xl bg-zinc-900/60 border border-white/[0.08] hover:border-amber-400/35 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all duration-300 flex flex-col justify-between h-full group"
+      aria-label={`${project.title} - project card`}
+    >
+      <div className="space-y-4">
+        {/* Image Area */}
+        <div className="w-full h-48 sm:h-56 rounded-xl overflow-hidden bg-zinc-950 relative border border-white/[0.06]">
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              width={project.imgWidth}
+              height={project.imgHeight}
+            />
+          ) : (
+            <div className="w-full h-full bg-zinc-800 flex items-center justify-center">
+              <span className="text-zinc-500 text-xs font-mono">No preview image</span>
+            </div>
+          )}
 
-const ProjectCard = memo(
-  ({ project, offset, isMobile, onOpenModal }) => {
-    const isActive = offset === 0;
-    const {
-      translateX,
-      translateZ,
-      rotateY,
-      scale,
-      opacity,
-      zIndex,
-      pointerEvents,
-    } = getCardStyle(offset, isMobile);
-
-    const transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
-
-    return (
-      <div
-        className={`ps-card${isActive ? " ps-card--active" : ""}`}
-        style={{
-          transform,
-          opacity,
-          zIndex,
-          pointerEvents,
-        }}
-        aria-label={`${project.title} — project card`}
-        aria-current={isActive ? "true" : undefined}
-      >
-        {/* ── Image Area ── */}
-        <div className="ps-card__image">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="ps-card__img"
-            loading="lazy"
-            width={project.imgWidth}
-            height={project.imgHeight}
-          />
-          <div className="ps-card__img-inset" />
-          <div className="ps-card__image-overlay" />
-
-          {/* Preview button — only visible on hover of active card */}
-          {isActive && (
+          {/* Quick Details Trigger */}
+          {onOpenModal && (
             <button
-              className="ps-card__preview-btn"
               onClick={() => onOpenModal(project)}
-              aria-label={`Open ${project.title} details`}
+              className="absolute top-3 right-3 p-2 rounded-lg bg-zinc-900/90 text-zinc-300 hover:text-amber-400 hover:bg-zinc-800 transition-colors backdrop-blur-sm cursor-pointer"
+              aria-label={`Open details modal for ${project.title}`}
             >
-              <Play size={20} fill="currentColor" />
+              <ArrowUpRight size={16} />
             </button>
           )}
         </div>
 
-        {/* ── Info Bar ── */}
-        <div className="ps-card__info">
-          <div className="ps-card__info-top">
-            <div className="ps-card__info-left">
-              <h3 className="ps-card__title">{project.title}</h3>
-              <p className="ps-card__desc">{project.description}</p>
-            </div>
-
-            {isActive && (
-              <div className="ps-card__actions">
-                <a
-                  href={project.liveUrl || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ps-card__btn ps-card__btn--primary"
-                  aria-label={`View ${project.title} live`}
-                >
-                  <ExternalLink size={11} />
-                  Live
-                </a>
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ps-card__btn ps-card__btn--ghost"
-                    aria-label={`View ${project.title} on GitHub`}
-                  >
-                    <GitBranch size={11} />
-                    Code
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Tags */}
-          <div className="ps-card__tags">
-            {project.tags.slice(0, isActive ? 6 : 3).map((tag) => (
-              <span key={tag} className="ps-card__tag">
-                {tag}
-              </span>
-            ))}
-          </div>
+        {/* Info Area */}
+        <div className="space-y-2">
+          <h3 className="text-xl font-bold text-zinc-100 group-hover:text-amber-400 transition-colors">
+            {project.title}
+          </h3>
+          <p className="text-zinc-400 text-sm leading-relaxed line-clamp-3">
+            {project.description}
+          </p>
         </div>
       </div>
-    );
-  },
-);
+
+      <div className="space-y-4 pt-4 mt-2">
+        {/* Technology Badges with good contrast */}
+        <div className="flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2.5 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-200 border border-white/[0.08]"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex items-center gap-2 flex-wrap pt-3 border-t border-white/[0.06]">
+          <Link
+            to={`/projects/${project.slug}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-200 hover:bg-zinc-700 hover:text-white transition-colors"
+            aria-label={`Read ${project.title} case study`}
+          >
+            <span>Case Study</span>
+            <ArrowUpRight size={13} />
+          </Link>
+
+          {hasLive && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-zinc-950 hover:bg-amber-300 transition-colors"
+              aria-label={`View ${project.title} live demo`}
+            >
+              <ExternalLink size={13} />
+              <span>Live Demo</span>
+            </a>
+          )}
+
+          {hasGithub && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors"
+              aria-label={`View ${project.title} source code`}
+            >
+              <GitBranch size={13} />
+              <span>GitHub</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+});
 
 ProjectCard.displayName = "ProjectCard";
 export default ProjectCard;

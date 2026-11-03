@@ -1,144 +1,134 @@
 import { Link } from "react-router-dom";
-import { FileText } from "lucide-react";
+import { FileText, ArrowUpRight, Mail } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Github, Linkedin } from "./icons/SocialIcons";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { personalInfo } from "../data/profile";
 
-const FooterLink = ({ to, label, isExternal = false }) => {
-  const content = (
-    <span className="relative group overflow-visible inline-block">
-      <span className="text-[var(--text-primary)] group-hover:text-[var(--color-primary)] transition-colors duration-300 font-medium">
-        {label}
-      </span>
-      <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-[var(--color-primary)] transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(197, 163, 255,0.6)]" />
-    </span>
-  );
-
-  if (isExternal) {
-    return (
-      <a
-        href={to}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block py-1"
-      >
-        {content}
-      </a>
-    );
-  }
-  return (
-    <Link to={to} className="block py-1">
-      {content}
-    </Link>
-  );
-};
-
-const SocialIcon = ({ href, icon: Icon, label }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={label}
-    className="w-10 h-10 rounded-full flex items-center justify-center bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--color-primary)] hover:bg-[rgba(197, 163, 255,0.1)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(197, 163, 255,0.2)]"
-  >
-    <Icon size={18} />
-  </a>
-);
+const footerNavLinks = [
+  { to: "/#projects", label: "Projects" },
+  { to: "/#experience", label: "Experience" },
+  { to: "/#skills", label: "Skills" },
+  { to: "/#education", label: "Education" },
+  { to: "/contact", label: "Contact" },
+];
 
 const Footer = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <footer
-      ref={ref}
-      className="relative w-full bg-[#050505] pt-12 pb-8 overflow-hidden z-20 border-t border-[rgba(255,255,255,0.02)]"
-    >
-      {/* Soft Top Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[1px] bg-gradient-to-r from-transparent via-[rgba(197, 163, 255,0.3)] to-transparent" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-[150px] bg-[rgba(197, 163, 255,0.03)] blur-[50px] rounded-full pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-8 mb-16">
-          {/* Left: Branding */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="flex flex-col items-center md:items-start text-center md:text-left space-y-4"
-          >
+    <footer className="relative w-full bg-[#FAECD6] pt-16 pb-12 overflow-hidden z-20 border-t border-[#111111]/10 text-[#111111]">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 mb-16">
+          {/* Left Column: Branding and Short Line */}
+          <div className="md:col-span-5 space-y-4">
             <Link
               to="/"
-              className="text-2xl font-bold font-heading text-[var(--color-primary)]"
+              className="inline-flex items-center gap-2 font-bold text-lg tracking-tight text-[#111111] hover:text-[#D72638] transition-colors"
             >
-              Manikandan
+              <span className="w-8 h-8 rounded-lg bg-[#D72638] flex items-center justify-center font-mono text-xs font-bold text-[#FFF3E0] shadow-sm">
+                PM
+              </span>
+              <span>{personalInfo.name}</span>
             </Link>
-            <p className="text-[var(--text-secondary)] leading-relaxed max-w-xs text-sm">
-              Dev
+            <p className="text-[#333333] text-sm leading-relaxed max-w-sm">
+              Full Stack Developer with internship experience in MERN stack and AWS cloud deployments.
             </p>
-          </motion.div>
+            <div className="pt-2 flex items-center gap-2 font-mono text-xs text-[#555555]">
+              <span className="w-2 h-2 rounded-full bg-[#D72638]" />
+              <span>{personalInfo.availability}</span>
+            </div>
+          </div>
 
-          {/* Middle: Navigation */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="flex flex-col items-center md:items-start"
-          >
-            <h4 className="text-[var(--text-primary)] font-heading font-semibold mb-6 text-sm">
+          {/* Middle Column: Navigation */}
+          <div className="md:col-span-3">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-[#D72638] font-bold mb-4">
               Navigation
-            </h4>
-            <div className="grid grid-cols-2 gap-x-12 gap-y-3">
-              <FooterLink to="/" label="Home" />
-              <FooterLink to="/about" label="About" />
-              <FooterLink to="/projects" label="Projects" />
-              <FooterLink to="/contact" label="Contact" />
-            </div>
-          </motion.div>
+            </h3>
+            <ul className="space-y-2.5 text-sm font-medium" role="list">
+              {footerNavLinks.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-[#333333] hover:text-[#D72638] transition-colors inline-block hover:translate-x-1 duration-150"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          {/* Right: Social */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="flex flex-col items-center md:items-end"
-          >
-            <h4 className="text-[var(--text-primary)] font-heading font-semibold mb-6 text-sm">
+          {/* Right Column: Connect */}
+          <div className="md:col-span-4">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-[#D72638] font-bold mb-4">
               Connect
-            </h4>
-            <div className="flex gap-4">
-              <SocialIcon
-                href="https://github.com/cloud-dev004"
-                icon={Github}
-                label="GitHub"
-              />
-              <SocialIcon
-                href="https://linkedin.com/in/peratchim"
-                icon={Linkedin}
-                label="LinkedIn"
-              />
-
-              <SocialIcon href="/PERATCHI_MANIKANDAN_M.pdf" icon={FileText} label="Resume" />
-            </div>
-          </motion.div>
+            </h3>
+            <ul className="space-y-2.5 text-sm font-medium" role="list">
+              <li>
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#333333] hover:text-[#D72638] transition-colors group"
+                >
+                  <Github className="w-4 h-4 text-[#111111] group-hover:text-[#D72638] transition-colors" />
+                  <span>GitHub</span>
+                  <ArrowUpRight size={13} className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#333333] hover:text-[#D72638] transition-colors group"
+                >
+                  <Linkedin className="w-4 h-4 text-[#111111] group-hover:text-[#D72638] transition-colors" />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight size={13} className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={personalInfo.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#333333] hover:text-[#D72638] transition-colors group"
+                >
+                  <FileText className="w-4 h-4 text-[#111111] group-hover:text-[#D72638] transition-colors" />
+                  <span>Resume</span>
+                  <ArrowUpRight size={13} className="text-[#555555] group-hover:text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  className="inline-flex items-center gap-2 text-[#333333] hover:text-[#D72638] transition-colors group"
+                >
+                  <Mail className="w-4 h-4 text-[#111111] group-hover:text-[#D72638] transition-colors" />
+                  <span className="text-xs break-all">{personalInfo.email}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom: Divider & Copyright */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          className="pt-8 border-t border-[rgba(255,255,255,0.06)] flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[var(--text-secondary)] font-medium"
-        >
-
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-[#111111]/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-[#555555]">
           <p>
-            Designed &amp; Developed by{" "}
-            <span className="text-[var(--text-primary)]">
-              Peratchi Manikandan
-            </span>
+            &copy; {new Date().getFullYear()} {personalInfo.name}. Built with React &amp; Tailwind.
           </p>
-        </motion.div>
-      </div>
+          <p>
+            Open to work &middot; India (hybrid/on-site) &middot; Remote
+          </p>
+        </div>
+      </motion.div>
     </footer>
   );
 };

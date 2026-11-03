@@ -1,16 +1,14 @@
 import { lazy, Suspense } from "react";
-import Hero from "../components/Hero";
-import HomeAbout from "../components/HomeAbout";
+import CinematicLanding from "../pages/CinematicLanding";
 
-// ── Below-the-fold: lazy-loaded so they are excluded from the initial bundle ──
-const TechStack = lazy(() => import("../components/TechStack"));
+// ── Below-the-fold: lazy-loaded for performance ──
 const FeaturedProjects = lazy(() => import("../components/ProjectShowcase"));
-const DevelopmentPhilosophy = lazy(() => import("../components/DevelopmentPhilosophy"));
 const ExperienceTimeline = lazy(() => import("../components/ExperienceTimeline"));
-const FeaturedAchievements = lazy(() => import("../components/FeaturedAchievements"));
+const TechStack = lazy(() => import("../components/TechStack"));
+const EducationCerts = lazy(() => import("../components/EducationCerts"));
 const CTA = lazy(() => import("../components/CTA"));
 
-// Minimal, invisible height-reservation skeletons — prevent CLS while chunks load.
+// Minimal height-reservation skeleton to prevent layout shifts
 const Skeleton = ({ height }) => (
   <div style={{ minHeight: height, width: "100%" }} aria-hidden="true" />
 );
@@ -18,33 +16,30 @@ const Skeleton = ({ height }) => (
 const Home = () => {
   return (
     <div className="w-full flex flex-col">
-      {/* Everything below is normal scroll */}
-      <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <Hero />
-        <HomeAbout />
-      </div>
+      {/* 1. Hero Section */}
+      <CinematicLanding isHomeEntrance={true} />
 
+      {/* 2. Projects Section */}
       <Suspense fallback={<Skeleton height="600px" />}>
-        <TechStack />
-      </Suspense>
-
-      {/* FeaturedProjects needs full width (100vw) */}
-      <Suspense fallback={<Skeleton height="100vh" />}>
         <FeaturedProjects />
       </Suspense>
 
-      <Suspense fallback={<Skeleton height="500px" />}>
-        <DevelopmentPhilosophy />
-      </Suspense>
-
-      <Suspense fallback={<Skeleton height="700px" />}>
+      {/* 3. Experience Section */}
+      <Suspense fallback={<Skeleton height="400px" />}>
         <ExperienceTimeline />
       </Suspense>
 
-      <Suspense fallback={<Skeleton height="400px" />}>
-        <FeaturedAchievements />
+      {/* 4. Skills Section */}
+      <Suspense fallback={<Skeleton height="500px" />}>
+        <TechStack />
       </Suspense>
 
+      {/* 5. Education & Certifications (with LeetCode/achievements) */}
+      <Suspense fallback={<Skeleton height="500px" />}>
+        <EducationCerts />
+      </Suspense>
+
+      {/* 6. Contact Section */}
       <Suspense fallback={<Skeleton height="300px" />}>
         <CTA />
       </Suspense>

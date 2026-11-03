@@ -54,12 +54,12 @@ const Hero3D = () => {
         <directionalLight
           position={[-10, -10, -5]}
           intensity={0.5}
-          color="#8B5CF6"
+          color="#f59e0b"
         />
         <directionalLight
           position={[10, 10, -5]}
           intensity={0.5}
-          color="#C5A3FF"
+          color="#fbbf24"
         />
 
         <ShapeWithPhoto />

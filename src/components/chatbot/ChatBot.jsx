@@ -1,12 +1,11 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Bot,
   Send,
   Mic,
   MicOff,
   X,
-  ChevronRight,
   Sparkles,
 } from "lucide-react";
 import { sendChatMessage } from "../../services/chatService.js";
@@ -48,7 +47,7 @@ function useAutoResizeTextarea(ref, value) {
  * Lightweight inline renderer.
  * Converts the AI plain-text response into clean JSX.
  * Handles: **bold**, bullet lines (- / • / * at line start), numbered lists,
- * and paragraph breaks — without any external library.
+ * and paragraph breaks - without any external library.
  */
 function renderMarkdown(text) {
   if (!text) return null;
@@ -85,14 +84,14 @@ function renderMarkdown(text) {
       continue;
     }
 
-    // Non-bullet line — flush any pending list first
+    // Non-bullet line - flush any pending list first
     flushList();
 
     // Strip leading Markdown headings (### / ## / #)
     const headingStripped = trimmed.replace(/^#{1,6}\s+/, "");
 
     if (headingStripped === "") {
-      // Blank line — paragraph break (only if not first element)
+      // Blank line - paragraph break (only if not first element)
       if (elements.length > 0) {
         elements.push(<div key={`br-${keyCounter++}`} className="chatbot-para-break" />);
       }
@@ -147,6 +146,7 @@ const MessageBubble = ({ message }) => (
 
 /* ── Main ChatBot Component ───────────────────────────────────────────────── */
 const ChatBot = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     { role: "assistant", content: GREETING },
@@ -293,7 +293,7 @@ const ChatBot = () => {
           .join("");
         setInputValue(transcript);
         if (event.results[event.results.length - 1].isFinal) {
-          setVoiceStatus("Transcript ready — click Send to submit");
+          setVoiceStatus("Transcript ready - click Send to submit");
         }
       };
 
@@ -333,29 +333,86 @@ const ChatBot = () => {
   /* ── Render ──────────────────────────────────────────────────────────────── */
   return (
     <>
-      {/* ── Floating Trigger ─────────────────────────────────────────────── */}
+      {/* ── Floating Trigger: Robot Face + Floating 'Ask Portfolio AI' Animation ── */}
       <AnimatePresence>
         {!isOpen && (
           <div className="chatbot-trigger" aria-label="Open AI Assistant">
-            <motion.button
-              className="chatbot-float-card"
+            {/* Floating 'Ask Portfolio AI' companion pill with gentle floating bob */}
+            <motion.div
+              className="chatbot-floating-pill"
               onClick={() => setIsOpen(true)}
-              initial={{ opacity: 0, y: 20, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.9 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              whileHover={{ scale: 1.03, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              aria-label="Open Mani's AI Portfolio Assistant"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setIsOpen(true);
+                }
+              }}
+              aria-label="Ask Portfolio AI"
+              initial={{ opacity: 0, x: 12, scale: 0.92 }}
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1, x: 0, scale: 1 }
+                  : {
+                      opacity: 1,
+                      x: 0,
+                      scale: 1,
+                      y: [0, -5, 0],
+                    }
+              }
+              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.15 } }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0.2 }
+                  : {
+                      y: {
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      },
+                      duration: 0.3,
+                    }
+              }
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
             >
-              <div className="chatbot-avatar" aria-hidden="true">
-                <Bot size={20} color="#ffffff" />
-              </div>
-              <div className="chatbot-float-text">
-                <div className="chatbot-float-title">Ask Mani's AI</div>
-                <div className="chatbot-float-sub">Get instant answers about his portfolio</div>
-              </div>
-              <ChevronRight size={14} className="chatbot-chevron" aria-hidden="true" />
+              <span className="chatbot-floating-pill-text">Ask Portfolio AI</span>
+            </motion.div>
+
+            {/* Robot Face Trigger Button */}
+            <motion.button
+              className="chatbot-robot-btn"
+              onClick={() => setIsOpen(true)}
+              aria-label="Open Portfolio AI Assistant"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1, scale: 1 }
+                  : {
+                      opacity: 1,
+                      scale: 1,
+                      y: [0, -4, 0],
+                    }
+              }
+              exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.15 } }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0.2 }
+                  : {
+                      y: {
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: 0.25,
+                      },
+                      duration: 0.3,
+                    }
+              }
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
+            >
+              <Bot size={24} className="chatbot-robot-icon" />
             </motion.button>
           </div>
         )}
@@ -368,10 +425,10 @@ const ChatBot = () => {
             ref={panelRef}
             className="chatbot-panel chat-panel"
             data-lenis-prevent="true"
-            initial={{ opacity: 0, scale: 0.92, y: 24 }}
+            initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 24 }}
-            transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+            exit={{ opacity: 0, scale: 0.95, y: 16 }}
+            transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
             role="dialog"
             aria-label="Mani's Portfolio AI Chat"
             aria-modal="true"
@@ -380,11 +437,11 @@ const ChatBot = () => {
             <div className="chatbot-header chat-header">
               <div className="chatbot-header-left">
                 <div className="chatbot-header-avatar" aria-hidden="true">
-                  <Sparkles size={18} color="#ffffff" />
+                  <Sparkles size={16} className="chatbot-icon" />
                 </div>
                 <div>
-                  <div className="chatbot-header-name">Mani's Portfolio AI</div>
-                  <div className="chatbot-header-sub">Your personal portfolio assistant</div>
+                  <div className="chatbot-header-name">Portfolio Engineering Assistant</div>
+                  <div className="chatbot-header-sub">Direct model query interface</div>
                 </div>
               </div>
               <button

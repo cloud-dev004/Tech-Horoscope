@@ -1,103 +1,122 @@
-import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { skills } from "../data/profile";
 
-/* ─────────────────────────── DATA ─────────────────────────── */
-const TECHNOLOGIES = [
+const DOMAIN_GROUPS = [
   {
-    id: "html",
-    name: "HTML",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+    category: "Languages",
+    description: "Core programming languages for application and systems logic.",
+    items: skills.languages,
   },
   {
-    id: "css",
-    name: "CSS",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+    category: "Frontend Development",
+    description: "Responsive user interfaces, component state, and styling.",
+    items: skills.frontend,
   },
   {
-    id: "javascript",
-    name: "JavaScript",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+    category: "Backend & APIs",
+    description: "RESTful API development, server middleware, and authentication.",
+    items: skills.backend,
   },
   {
-    id: "react",
-    name: "React",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    category: "Databases",
+    description: "Relational and document databases, data modeling, and queries.",
+    items: skills.databases,
   },
   {
-    id: "nodejs",
-    name: "Node.js",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+    category: "Cloud (AWS)",
+    description: "Deploying and managing web applications and databases on AWS.",
+    items: skills.cloud,
   },
   {
-    id: "express",
-    name: "Express",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
-  },
-  {
-    id: "mongodb",
-    name: "MongoDB",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
-  },
-  {
-    id: "github",
-    name: "GitHub",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
-  },
-  {
-    id: "aws",
-    name: "AWS",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-  },
-  {
-    id: "python",
-    name: "Python",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
-  },
-  {
-    id: "c",
-    name: "C",
-    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
+    category: "Tools & Core Concepts",
+    description: "Version control, API testing tools, and data structures.",
+    items: [...skills.tools, ...skills.core],
   },
 ];
 
 const TechStack = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
-      aria-label="My Tech Stack"
-      className="relative w-full pt-[clamp(4rem,10vw,8rem)] pb-[clamp(3rem,6vw,5rem)] bg-transparent flex flex-col overflow-hidden"
+      id="skills"
+      aria-label="Skills & Technologies"
+      className="relative w-full py-16 sm:py-24 border-t border-white/[0.06]"
     >
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-8 md:gap-12 relative z-10">
-        
-        {/* Left Side Wording */}
-        <div className="w-full md:w-[30%] flex flex-col items-start text-left gap-3 flex-shrink-0">
-          <div className="flex items-center gap-2">
-            <div className="h-[1px] w-6 bg-[rgba(197,163,255,0.5)]" />
-            <span className="font-medium text-[var(--color-primary)] text-xs">
-              Featured Tech
-            </span>
-          </div>
-
-          <h2 className="m-0 font-heading font-bold text-[clamp(1.8rem,3.2vw,2.8rem)] text-[#FFF9FA] leading-[1.05]">
-            My Tech Stack
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl mb-12 space-y-3"
+        >
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-100">
+            Skills &amp; Technologies
           </h2>
-
-          <p className="m-0 text-[var(--text-secondary)] font-light text-[clamp(0.75rem,1vw,0.88rem)] leading-[1.55]">
-            The technologies I use to transform ideas into high-performance digital products.
+          <p className="text-zinc-400 text-base leading-relaxed">
+            Languages, libraries, databases, and cloud services I use to build full-stack web applications.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Right Side Grid */}
-        <div className="w-full md:w-[70%] flex flex-wrap justify-center md:justify-start gap-4 sm:gap-6 min-w-0">
-          {TECHNOLOGIES.map((tech) => (
-            <div
-              key={tech.id}
-              className="flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(197,163,255,0.4)] hover:bg-[rgba(197,163,255,0.05)] transition-all duration-300 group"
+        {/* 6-Category Grid (3 cols on desktop, 2 on tablet, 1 on mobile) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {DOMAIN_GROUPS.map((domain, colIdx) => (
+            <motion.div
+              key={domain.category}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{
+                duration: 0.5,
+                delay: colIdx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              whileHover={
+                prefersReducedMotion
+                  ? {}
+                  : { y: -3, transition: { duration: 0.2 } }
+              }
+              className="p-6 rounded-2xl bg-zinc-900/60 border border-white/[0.08] flex flex-col justify-between space-y-6 hover:border-amber-400/35 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all duration-300"
             >
-              <img
-                src={tech.url}
-                alt={tech.name}
-                className="w-8 h-8 sm:w-10 sm:h-10 object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
-              />
-            </div>
+              <div>
+                <h3 className="text-lg font-semibold text-zinc-100 mb-1.5">
+                  {domain.category}
+                </h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  {domain.description}
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                {domain.items.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="p-3 rounded-xl bg-zinc-950/70 border border-white/[0.05] flex items-center gap-3.5 group hover:border-amber-500/30 transition-all duration-200 cursor-default"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-zinc-900 flex items-center justify-center shrink-0 p-1.5 border border-white/[0.06] group-hover:border-amber-400/20 transition-colors">
+                      <img
+                        src={tech.icon}
+                        alt={tech.name}
+                        className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
+                        loading="lazy"
+                        width={24}
+                        height={24}
+                      />
+                    </div>
+                    <div className="min-w-0 flex-grow">
+                      <div className="text-sm font-medium text-zinc-200 group-hover:text-amber-400 transition-colors truncate">
+                        {tech.name}
+                      </div>
+                      <div className="text-[11px] text-zinc-400 truncate">
+                        {tech.focus}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

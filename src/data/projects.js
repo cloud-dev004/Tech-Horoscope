@@ -6,103 +6,126 @@ export const projects = [
   {
     id: "mockvoice",
     slug: "mockvoice",
-    title: "MockVoice AI Interview Coach",
+    title: "MockVoice – AI-Powered Mock Interview Platform",
     category: "Full-stack",
     year: "2025",
-    role: "Full-Stack & Speech AI Developer",
+    role: "Full-Stack Developer",
     description:
-      "AI-powered mock interview platform designed to help candidates practice speaking, analyze their responses, and improve interview performance through speech AI.",
+      "Voice-based interview practice with candidate authentication, practice-session history, role-based interview rounds, and an automated HR/recruiter evaluation workflow.",
     image: MockVoiceImg,
     imgWidth: 1534,
     imgHeight: 897,
     tags: [
       "React",
-      "FastAPI",
-      "Faster-Whisper",
       "Node.js",
-      "Express.js",
+      "Express",
       "MongoDB",
-      "Speech AI",
+      "FastAPI",
+      "Python",
+      "Faster-Whisper",
     ],
     challenge:
-      "Simulating realistic verbal interviews requires low-latency speech transcription, accurate prompt orchestration, and structured evaluations without dropping candidate audio feeds.",
+      "Simulating spoken interviews requires fast transcription of spoken candidate responses and consistent scoring without losing session state or audio context.",
     solution:
-      "Implemented a dual-backend architecture: FastAPI with Faster-Whisper handles speech-to-text processing, while Node.js and Express coordinate dynamic interview sessions, question workflows, and MongoDB persistence.",
+      "Built a full-stack platform using React for the interface, Node.js and Express for session management, and MongoDB for candidate history. Integrated a separate Python FastAPI service using Faster-Whisper to transcribe spoken answers and a pretrained ML model to evaluate answer relevance.",
+    keyFeatures: [
+      "Voice-based interview practice with automated speech transcription",
+      "Candidate authentication and practice-session history tracking",
+      "Role-based interview rounds with HR/recruiter workflow",
+      "FastAPI microservice utilizing Faster-Whisper for speech-to-text",
+      "Answer relevance evaluation powered by a pretrained ML model",
+    ],
     outcome:
-      "Delivered an automated interview coaching platform enabling real-time verbal practice sessions with candidate response metrics.",
-    demoUrl: "#",
-    liveUrl: "#",
+      "Created a working voice-based interview practice platform with dual-service architecture connecting React, Express, MongoDB, and FastAPI.",
+    liveUrl: null, // TODO(me): add live demo URL when deployed
     githubUrl: "https://github.com/cloud-dev004",
   },
   {
     id: "stocksense",
     slug: "stocksense",
-    title: "StockSense",
+    title: "Stocksense – Cloud-Based Inventory Management System",
     category: "Cloud",
     year: "2024",
-    role: "Cloud & Backend Developer",
+    role: "Full Stack / Cloud Intern",
     description:
-      "Cloud-based smart inventory management system for real-time stock tracking and automated supply alerts.",
+      "Inventory tracking platform with JWT authentication, inventory and sales dashboards, and managed MySQL on AWS RDS with automated low-stock alerts.",
     image: StockSenseImg,
     imgWidth: 1534,
     imgHeight: 897,
-    tags: ["React", "Flask", "Python", "MySQL", "AWS RDS", "AWS EC2", "REST API"],
+    tags: ["React", "Flask", "Python", "MySQL", "AWS RDS", "JWT", "REST API"],
     challenge:
-      "Small-to-medium operations frequently experience stock inconsistencies and slow audit cycles when tracking inventories across disparate systems.",
+      "Tracking inventory across 100+ items manually often leads to delayed restocks, discrepancies, and lack of visibility into inventory transactions.",
     solution:
-      "Architected a modular Flask REST backend with structured MySQL schemas hosted on AWS RDS. Built a React dashboard for real-time inventory updates, automated minimum-stock warnings, and transaction audits.",
+      "Developed a Python Flask REST backend connecting to a MySQL database hosted on AWS RDS. Implemented JWT authentication, role-based controls, inventory dashboards, and automated low-stock notifications.",
+    keyFeatures: [
+      "JWT authentication and secure role-based session management",
+      "RESTful API endpoints for inventory and sales operations",
+      "Real-time dashboards for inventory tracking and sales summaries",
+      "Automated low-stock threshold alerts for 100+ items",
+      "Admin-controlled activity and transaction logging",
+      "Managed relational database hosted on AWS RDS",
+    ],
     outcome:
-      "Created a scalable cloud deployment showcasing relational database architecture and automated stock monitoring on AWS.",
-    demoUrl: "#",
-    liveUrl: "#",
+      "Built and deployed Stocksense during my internship at Mist Software Solutions, managing 100+ items with automated low-stock alerts on AWS RDS.",
+    liveUrl: null, // TODO(me): add live demo URL when deployed
     githubUrl: "https://github.com/cloud-dev004/Stocksense",
   },
   {
     id: "uyir",
     slug: "uyir",
-    title: "Uyir Animal Rescue Platform",
+    title: "Uyir – Stray Animal Rescue Platform",
     category: "Full-stack",
     year: "2024",
     role: "Full-Stack Developer",
     description:
-      "Connecting communities to rescue, track, and care for animals through a unified digital platform.",
+      "Community reporting platform connecting citizens and volunteers to report, track, and coordinate stray animal rescues in real time.",
     image: UyirImg,
     imgWidth: 1897,
     imgHeight: 900,
     tags: ["React.js", "Node.js", "Express.js", "MongoDB", "REST API"],
     challenge:
-      "Animal rescue reporting is often fragmented across social networks with no central tracking of incident locations, rescue status, or available volunteers.",
+      "Animal rescue reporting is often fragmented across social media without central tracking of incident locations, rescue status, or volunteer availability.",
     solution:
-      "Built a full-stack MERN application that enables citizens to submit rescue reports with images and locations, and gives volunteers a real-time status dashboard to coordinate rescues.",
+      "Built a full-stack MERN application enabling citizens to submit rescue reports with incident details and location, with a status dashboard for volunteers to coordinate responses.",
+    keyFeatures: [
+      "Citizen incident submission with image and location details",
+      "Volunteer coordination dashboard with rescue status tracking",
+      "RESTful API backend built with Node.js and Express",
+      "Persistent report storage and status history in MongoDB",
+    ],
     outcome:
-      "Deployed publicly on Netlify, providing an accessible communication and reporting channel for animal rescue efforts.",
-    demoUrl: "https://uyir-animal-rescue-platform.netlify.app/",
+      "Deployed on Netlify to provide a centralized reporting and coordination interface for local animal rescue volunteers.",
     liveUrl: "https://uyir-animal-rescue-platform.netlify.app/",
     githubUrl: "https://github.com/cloud-dev004/uyir-animal-rescue-system",
+    isMoreProject: true,
   },
   {
     id: "locallens",
     slug: "locallens",
-    title: "LocalLens Discovery Platform",
+    title: "LocalLens – Local Business Discovery Platform",
     category: "Frontend",
     year: "2024",
     role: "Frontend Developer",
     description:
-      "Helping users discover nearby businesses and essential services through a location-aware digital platform.",
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1400&auto=format&fit=crop",
+      "Lightweight web application helping users discover nearby businesses and essential services using browser Geolocation.",
+    image: null,
     imgWidth: 1400,
     imgHeight: 933,
     tags: ["JavaScript", "HTML5", "CSS3", "Geolocation API", "REST API"],
     challenge:
-      "Users often need rapid lookup of neighborhood services on mobile connections without navigating heavy, bloated directory applications.",
+      "Users on mobile connections need rapid lookup of neighborhood services without downloading large native applications.",
     solution:
-      "Developed a lightweight client-side application leveraging browser Geolocation APIs, fast DOM filtering, and responsive CSS to surface nearby essential services quickly.",
+      "Created a client-side directory interface utilizing browser Geolocation APIs, category filtering, and responsive CSS styling for fast mobile loading.",
+    keyFeatures: [
+      "Browser Geolocation lookup for nearby business discovery",
+      "Category-based filtering for essential services",
+      "Responsive layout optimized for mobile screens",
+    ],
     outcome:
-      "Created a responsive, zero-framework directory interface optimized for fast rendering on mobile devices.",
-    demoUrl: "#",
-    liveUrl: "#",
+      "Delivered a zero-framework responsive directory interface focused on quick local service lookups.",
+    liveUrl: null, // TODO(me): add live demo URL
     githubUrl: "https://github.com/cloud-dev004/locallens",
+    isMoreProject: true,
   },
 ];
 

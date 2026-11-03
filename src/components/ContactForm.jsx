@@ -38,13 +38,13 @@ const ContactForm = () => {
           />
         </div>
 
-        <div className="grid sm:grid-cols-2 grid-cols-1 gap-[20px]">
+        <div className="grid sm:grid-cols-2 grid-cols-1 gap-5">
           <div className="space-y-2">
             <label
               htmlFor="name"
-              className="text-sm font-medium text-[var(--text-label)]"
+              className="text-xs font-mono uppercase tracking-wider text-zinc-400"
             >
-              Name
+              Your Name
             </label>
             <input
               {...register("name")}
@@ -54,20 +54,20 @@ const ContactForm = () => {
               aria-label="Name"
               aria-required="true"
               aria-invalid={!!errors.name}
-              className="w-full bg-[var(--bg)] border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/50 transition-shadow min-h-[48px] placeholder:text-[var(--text-muted)] text-[clamp(14px,2.5vw,16px)] text-[var(--text-primary)]"
-              placeholder="Your Name"
+              className="w-full bg-zinc-950/80 border border-zinc-800 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/30 transition-colors min-h-[48px] placeholder:text-zinc-600 text-sm text-zinc-100"
+              placeholder="e.g. Linus Torvalds"
             />
             {errors.name && (
-              <p className="text-red-500 text-sm">{errors.name.message}</p>
+              <p className="text-rose-400 text-xs font-mono">{errors.name.message}</p>
             )}
           </div>
 
           <div className="space-y-2">
             <label
               htmlFor="email"
-              className="text-sm font-medium text-[var(--text-label)]"
+              className="text-xs font-mono uppercase tracking-wider text-zinc-400"
             >
-              Email
+              Email Address
             </label>
             <input
               {...register("email")}
@@ -77,11 +77,11 @@ const ContactForm = () => {
               aria-label="Email"
               aria-required="true"
               aria-invalid={!!errors.email}
-              className="w-full bg-[var(--bg)] border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/50 transition-shadow min-h-[48px] placeholder:text-[var(--text-muted)] text-[clamp(14px,2.5vw,16px)] text-[var(--text-primary)]"
-              placeholder="Your Email"
+              className="w-full bg-zinc-950/80 border border-zinc-800 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/30 transition-colors min-h-[48px] placeholder:text-zinc-600 text-sm text-zinc-100"
+              placeholder="e.g. linus@kernel.org"
             />
             {errors.email && (
-              <p className="text-red-500 text-sm">{errors.email.message}</p>
+              <p className="text-rose-400 text-xs font-mono">{errors.email.message}</p>
             )}
           </div>
         </div>
@@ -89,9 +89,9 @@ const ContactForm = () => {
         <div className="space-y-2 flex flex-col">
           <label
             htmlFor="message"
-            className="text-sm font-medium text-[var(--text-label)]"
+            className="text-xs font-mono uppercase tracking-wider text-zinc-400"
           >
-            Message
+            Project / Opportunity Details
           </label>
           <textarea
             {...register("message")}
@@ -100,11 +100,11 @@ const ContactForm = () => {
             aria-label="Message"
             aria-required="true"
             aria-invalid={!!errors.message}
-            className="w-full bg-[var(--bg)] border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/50 transition-shadow resize-y min-h-[150px] sm:min-h-[180px] lg:min-h-[220px] placeholder:text-[var(--text-muted)] text-[clamp(14px,2.5vw,16px)] text-[var(--text-primary)] block"
-            placeholder="Tell me about your project..."
+            className="w-full bg-zinc-950/80 border border-zinc-800 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/30 transition-colors resize-y min-h-[140px] placeholder:text-zinc-600 text-sm text-zinc-100 block"
+            placeholder="Write your message here..."
           />
           {errors.message && (
-            <p className="text-red-500 text-sm">{errors.message.message}</p>
+            <p className="text-rose-400 text-xs font-mono">{errors.message.message}</p>
           )}
         </div>
 
@@ -114,35 +114,35 @@ const ContactForm = () => {
           whileHover={
             prefersReducedMotion || isSubmitting || showSuccessText
               ? {}
-              : { y: -2 }
+              : { y: -1 }
           }
           whileTap={
             prefersReducedMotion || isSubmitting || showSuccessText
               ? {}
-              : { scale: 0.98 }
+              : { scale: 0.99 }
           }
-          transition={{ duration: 0.2 }}
-          className={`w-full flex items-center justify-center gap-2 bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[#FFF9FA] h-[54px] rounded-lg font-medium transition-colors text-[clamp(16px,2.5vw,18px)] ${
+          transition={{ duration: 0.15 }}
+          className={`w-full flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold h-[48px] rounded-lg transition-colors text-sm shadow-sm ${
             isSubmitting
               ? "cursor-wait opacity-70"
               : showSuccessText
-                ? "bg-green-600 hover:bg-green-600 cursor-default"
+                ? "bg-[#6d7f49] hover:bg-[#6d7f49] text-[#faf5e4] cursor-default"
                 : ""
           }`}
         >
           {isSubmitting ? (
             <>
-              <Loader2 size={18} className="animate-spin" />
+              <Loader2 size={16} className="animate-spin" />
               <span>Sending...</span>
             </>
           ) : showSuccessText ? (
             <>
-              <span>Message Sent ✓</span>
+              <span>Message Sent Successfully ✓</span>
             </>
           ) : (
             <>
               <span>Send Message</span>
-              <Send size={18} />
+              <Send size={15} />
             </>
           )}
         </motion.button>
@@ -158,7 +158,7 @@ const ContactForm = () => {
             transition={{ duration: 0.3 }}
             className={`fixed bottom-6 right-6 z-50 px-6 py-4 rounded-xl shadow-2xl backdrop-blur-md border font-medium text-sm flex items-start gap-3 whitespace-pre-line max-w-[calc(100vw-3rem)] ${
               submitStatus === "success"
-                ? "bg-green-500/10 border-green-500/20 text-green-400"
+                ? "bg-[#6d7f49]/20 border-[#6d7f49]/40 text-[#faf5e4]"
                 : "bg-red-500/10 border-red-500/20 text-red-400"
             }`}
           >
