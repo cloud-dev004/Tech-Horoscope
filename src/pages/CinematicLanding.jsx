@@ -273,11 +273,11 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
         </div>
 
         {/* NETFLIX-STYLE LETTER-BY-LETTER KINETIC NAME */}
-        <motion.div
+        <motion.h1
           variants={letterContainer}
           initial="hidden"
           animate="visible"
-          className="flex flex-col items-center justify-center cursor-default"
+          className="flex flex-col items-center justify-center cursor-default m-0 p-0 font-normal"
           aria-label="PERATCHI MANIKANDAN"
         >
           {/* First Name & Last Name row */}
@@ -298,7 +298,7 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
                           transition: { duration: 0.15, ease: "easeOut" },
                         }
                   }
-                  className="inline-block text-5xl sm:text-7xl md:text-8xl lg:text-[7.6rem] font-black text-[#D72638] tracking-wider transition-colors"
+                  className="inline-block text-4xl sm:text-7xl md:text-8xl lg:text-[7.6rem] font-black text-[#D72638] tracking-wider transition-colors"
                   style={{
                     textShadow:
                       "0 4px 22px rgba(215, 38, 56, 0.38), 0 2px 4px rgba(17, 17, 17, 0.22)",
@@ -325,7 +325,7 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
                           transition: { duration: 0.15, ease: "easeOut" },
                         }
                   }
-                  className="inline-block text-5xl sm:text-7xl md:text-8xl lg:text-[7.6rem] font-black text-[#D72638] tracking-wider transition-colors"
+                  className="inline-block text-4xl sm:text-7xl md:text-8xl lg:text-[7.6rem] font-black text-[#D72638] tracking-wider transition-colors"
                   style={{
                     textShadow:
                       "0 4px 22px rgba(215, 38, 56, 0.38), 0 2px 4px rgba(17, 17, 17, 0.22)",
@@ -336,7 +336,7 @@ const CinematicLanding = ({ isHomeEntrance = false }) => {
               ))}
             </div>
           </div>
-        </motion.div>
+        </motion.h1>
 
         {/* ROLE SUBTITLE & ONLY TWO BUTTONS: Revealed after name animation */}
         <AnimatePresence>
