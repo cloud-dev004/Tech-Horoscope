@@ -146,6 +146,16 @@ const ContactForm = () => {
             </>
           )}
         </motion.button>
+
+        <p className="text-xs text-zinc-400 text-center pt-1 font-mono">
+          Prefer email directly? Reach me at{" "}
+          <a
+            href="mailto:peratchimanikandan7@gmail.com"
+            className="text-amber-400 hover:underline font-semibold"
+          >
+            peratchimanikandan7@gmail.com
+          </a>
+        </p>
       </form>
 
       {/* Premium Toast Notification */}

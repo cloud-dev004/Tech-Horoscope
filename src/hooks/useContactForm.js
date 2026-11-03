@@ -38,7 +38,7 @@ export const useContactForm = () => {
       console.error("Submission error:", error);
       showToast(
         "error",
-        "Couldn't send your message.\nPlease try again later.",
+        "Couldn't send your message.\nPlease try again or email peratchimanikandan7@gmail.com directly.",
       );
     }
   };
