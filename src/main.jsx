@@ -5,15 +5,14 @@ import App from "./App.jsx";
 import Lenis from "lenis";
 
 // ── Smooth Scroll (Lenis) ─────────────────────────────────────────────────────
-// Auto-disables smooth wheel physics if user prefers reduced motion
-const prefersReduced =
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
+// autoRaf: true  → Lenis drives its own RAF loop, no manual raf() call needed.
+// smoothWheel    → smooth wheel physics on desktop.
+// lerp           → 0.08 gives a subtle, premium deceleration feel.
+// Framer Motion's useScroll reads native scrollY which Lenis keeps in sync - no conflicts.
 const lenis = new Lenis({
   autoRaf: true,
-  smoothWheel: !prefersReduced,
-  lerp: prefersReduced ? 1 : 0.08,
+  smoothWheel: true,
+  lerp: 0.08,
   prevent: (node) =>
     node?.hasAttribute?.("data-lenis-prevent") ||
     Boolean(node?.closest?.("[data-lenis-prevent], .chatbot-panel")),

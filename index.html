@@ -1,55 +1,86 @@
 <!doctype html>
 <html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      try {
+        localStorage.removeItem("theme");
+        document.documentElement.classList.add("dark");
+      } catch (_) {}
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      html,
+      body {
+        background-color: #fff3e0;
+        margin: 0;
+      }
+    </style>
+    <meta name="theme-color" content="#FFF3E0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+      crossorigin
+    />
 
-<head>
-  <meta charset="UTF-8" />
-  <script>
-    try {
-      localStorage.removeItem("theme");
-      document.documentElement.classList.add("dark");
-    } catch (_) {}
-  </script>
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    html, body {
-      background-color: #FFF3E0;
-      margin: 0;
-      color: #111111;
-    }
-  </style>
-  <meta name="theme-color" content="#FFF3E0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="/src/assets/profile7.webp" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" crossorigin>
+    <title>Peratchi Manikandan | Full Stack Developer | MERN | AWS</title>
+    <meta
+      name="description"
+      content="Portfolio of Peratchi Manikandan, Full Stack Developer with internship experience building MERN stack features and deploying applications on AWS (EC2, S3, RDS)."
+    />
+    <meta name="author" content="Peratchi Manikandan" />
+    <meta
+      name="keywords"
+      content="Peratchi Manikandan, Full Stack Developer, MERN, React.js, Node.js, Express.js, MongoDB, AWS, EC2, S3, RDS, FastAPI, Python"
+    />
 
-  <title>Peratchi Manikandan | Full Stack Developer | MERN | AWS</title>
-  <meta name="description" content="Portfolio of Peratchi Manikandan, Full Stack Developer with internship experience building MERN stack features and deploying applications on AWS (EC2, S3, RDS)." />
-  <meta name="author" content="Peratchi Manikandan" />
-  <meta name="keywords" content="Peratchi Manikandan, Full Stack Developer, MERN, React.js, Node.js, Express.js, MongoDB, AWS, EC2, S3, RDS, FastAPI, Python" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mpmfolio.netlify.app/" />
+    <meta
+      property="og:title"
+      content="Peratchi Manikandan | Full Stack Developer | MERN | AWS"
+    />
+    <meta
+      property="og:description"
+      content="Full Stack Developer with internship experience building MERN stack features and deploying applications on AWS (EC2, S3, RDS)."
+    />
+    <meta
+      property="og:image"
+      content="https://mpmfolio.netlify.app/preview.png"
+    />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mpmfolio.netlify.app/" />
-  <meta property="og:title" content="Peratchi Manikandan | Full Stack Developer | MERN | AWS" />
-  <meta property="og:description" content="Full Stack Developer with internship experience building MERN stack features and deploying applications on AWS (EC2, S3, RDS)." />
-  <meta property="og:image" content="https://mpmfolio.netlify.app/preview.png" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mpmfolio.netlify.app/" />
+    <meta
+      name="twitter:title"
+      content="Peratchi Manikandan | Full Stack Developer | MERN | AWS"
+    />
+    <meta
+      name="twitter:description"
+      content="Full Stack Developer with internship experience building MERN stack features and deploying applications on AWS (EC2, S3, RDS)."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mpmfolio.netlify.app/preview.png"
+    />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://mpmfolio.netlify.app/" />
-  <meta name="twitter:title" content="Peratchi Manikandan | Full Stack Developer | MERN | AWS" />
-  <meta name="twitter:description" content="Full Stack Developer with internship experience building MERN stack features and deploying applications on AWS (EC2, S3, RDS)." />
-  <meta name="twitter:image" content="https://mpmfolio.netlify.app/preview.png" />
+    <link rel="canonical" href="https://mpmfolio.netlify.app/" />
+  </head>
 
-  <link rel="canonical" href="https://mpmfolio.netlify.app/" />
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

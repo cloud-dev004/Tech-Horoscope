@@ -83,9 +83,9 @@ const TechStack = () => {
                   ? {}
                   : { y: -3, transition: { duration: 0.2 } }
               }
-              className="p-6 rounded-2xl bg-zinc-900/60 border border-white/[0.08] flex flex-col hover:border-amber-400/35 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all duration-300 h-full"
+              className="p-6 rounded-2xl bg-zinc-900/60 border border-white/[0.08] flex flex-col justify-start space-y-6 hover:border-amber-400/35 hover:shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all duration-300"
             >
-              <div className="mb-5 sm:min-h-[58px]">
+              <div>
                 <h3 className="text-lg font-semibold text-zinc-100 mb-1.5">
                   {domain.category}
                 </h3>
@@ -94,7 +94,7 @@ const TechStack = () => {
                 </p>
               </div>
 
-              <div className="space-y-2.5 flex-1">
+              <div className="space-y-2.5">
                 {domain.items.map((tech) => (
                   <div
                     key={tech.name}
@@ -106,21 +106,15 @@ const TechStack = () => {
                         alt={tech.name}
                         className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
                         loading="lazy"
-                        decoding="async"
                         width={24}
                         height={24}
-                        onError={(e) => {
-                          e.currentTarget.style.visibility = "hidden";
-                        }}
                       />
                     </div>
                     <div className="min-w-0 flex-grow">
                       <div className="text-sm font-medium text-zinc-200 group-hover:text-amber-400 transition-colors truncate">
                         {tech.name}
                       </div>
-                      <div className="text-[11px] text-zinc-400 truncate">
-                        {tech.focus}
-                      </div>
+                     
                     </div>
                   </div>
                 ))}

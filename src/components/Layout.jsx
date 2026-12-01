@@ -1,9 +1,8 @@
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { Menu, X, Download } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Footer from "./Footer";
-import CustomCursor from "./CustomCursor";
 import { Github, Linkedin } from "./icons/SocialIcons";
 import { personalInfo } from "../data/profile";
 
@@ -20,26 +19,47 @@ const Layout = () => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
+  const menuContainerRef = useRef(null);
+
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     document.documentElement.classList.add("dark");
   }, []);
 
   useEffect(() => {
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 24);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Close menu on outside click or Escape key
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handlePointerDown = (e) => {
+      if (
+        menuContainerRef.current &&
+        !menuContainerRef.current.contains(e.target)
+      ) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMenuOpen]);
 
   // Handle hash scrolling and route navigation
   useEffect(() => {
@@ -58,216 +78,112 @@ const Layout = () => {
     setIsMenuOpen(false);
   }, [location.pathname, location.hash]);
 
+  const showBarBackdrop = scrolled || !isHome;
+
   return (
     <div className="min-h-[100dvh] flex flex-col overflow-x-hidden w-full relative z-10 bg-[#FFF3E0] text-[#111111]">
-      <CustomCursor />
-      {/* ── Animated Navbar ─────────────────────────────────────────────────── */}
+      {/* ── Minimalist Navbar (PM Monogram + Collapsible Hamburger Menu) ──── */}
       <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
+        ref={menuContainerRef}
+        initial={prefersReducedMotion ? false : { y: -48, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#FFF3E0]/90 backdrop-blur-xl border-b border-[#D72638]/15 shadow-[0_4px_24px_rgba(215,38,56,0.08)]"
-            : "bg-[#FFF3E0]/80 backdrop-blur-md border-b border-[#111111]/[0.08]"
+            ? "bg-[#FFF3E0]/92 backdrop-blur-xl border-b border-[#D72638]/15 shadow-[0_4px_24px_rgba(215,38,56,0.08)]"
+            : showBarBackdrop
+              ? "bg-[#FFF3E0]/85 backdrop-blur-md border-b border-[#111111]/[0.08]"
+              : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14">
           <div className="flex justify-between h-16 items-center">
-            {/* Logo mark */}
+            {/* Minimalist Slanted Two-Tone PM Monogram */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.05, ease: "easeOut" }}
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
             >
               <Link
                 to="/"
-                className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D72638] rounded-lg p-1 -ml-1"
+                onClick={() => setIsMenuOpen(false)}
+                className="inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D72638] rounded-lg px-1.5 py-1 -ml-1.5"
                 aria-label="Peratchi Manikandan Home"
               >
-                <motion.span
-                  whileHover={{ scale: 1.08, rotate: -4 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  className="w-8 h-8 rounded-lg bg-[#D72638] flex items-center justify-center font-mono text-xs font-bold text-[#FFF3E0] shadow-sm"
+                <span
+                  className="inline-flex items-baseline -skew-x-[12deg] text-2xl sm:text-[1.7rem] leading-none tracking-tight select-none transition-transform duration-200 group-hover:scale-105"
+                  style={{
+                    fontFamily: "var(--font-hero)",
+                    fontWeight: "normal",
+                    fontSynthesis: "none",
+                  }}
                 >
-                  PM
-                </motion.span>
-                <span className="flex flex-col text-left">
-                  <span className="font-bold text-sm tracking-tight text-[#111111] group-hover:text-[#D72638] transition-colors">
-                    Peratchi Manikandan
-                  </span>
-                  <span className="font-mono text-[10px] text-[#555555] tracking-wider">
-                    Full-Stack &amp; Cloud
-                  </span>
+                  <span className="text-[#D72638]">P</span>
+                  <span className="text-[#111111] -ml-[0.03em]">M</span>
                 </span>
               </Link>
             </motion.div>
 
-            {/* Desktop nav */}
-            <nav
-              className="hidden lg:flex items-center gap-1"
-              aria-label="Main Navigation"
-            >
-              {navLinks.map((link, idx) => {
-                const isHash = link.to.includes("#");
-                const hashName = isHash ? link.to.split("#")[1] : "";
-                const isActive = isHash
-                  ? location.hash === `#${hashName}`
-                  : location.pathname === link.to;
-
-                return (
-                  <motion.div
-                    key={link.to}
-                    initial={
-                      prefersReducedMotion ? false : { opacity: 0 }
-                    }
-                    animate={{ opacity: 1 }}
-                    transition={{
-                      duration: 0.25,
-                      delay: 0.05 + idx * 0.03,
-                      ease: "easeOut",
-                    }}
-                  >
-                    <Link
-                      to={link.to}
-                      className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                        isActive
-                          ? "text-[#D72638] bg-[#D72638]/10 border border-[#D72638]/20"
-                          : "text-[#333333] hover:text-[#D72638] hover:bg-[#D72638]/5"
-                      }`}
-                    >
-                      <span>{link.label}</span>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-
-              <div
-                className="h-4 w-[1px] bg-[#111111]/15 mx-1.5"
-                aria-hidden="true"
-              />
-
-              {/* GitHub Link */}
-              <motion.a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0 }
-                }
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.25, delay: 0.2 }}
-                className="p-1.5 rounded-lg text-[#333333] hover:text-[#D72638] hover:bg-black/5 transition-colors"
-                aria-label="GitHub Profile"
-              >
-                <Github className="w-4 h-4" />
-              </motion.a>
-
-              {/* LinkedIn Link */}
-              <motion.a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0 }
-                }
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.25, delay: 0.24 }}
-                className="p-1.5 rounded-lg text-[#333333] hover:text-[#D72638] hover:bg-black/5 transition-colors"
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin className="w-4 h-4" />
-              </motion.a>
-
-              <div
-                className="h-4 w-[1px] bg-[#111111]/15 mx-1"
-                aria-hidden="true"
-              />
-
-              {/* Download Resume Button */}
-              <motion.div
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0 }
-                }
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.25, delay: 0.28, ease: "easeOut" }}
-              >
-                <a
-                  href={personalInfo.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-[#FFF3E0] bg-[#D72638] hover:bg-[#b81d2d] transition-colors shadow-sm"
-                  aria-label="Download Resume PDF"
-                >
-                  <Download size={13} />
-                  <span>Download Resume</span>
-                </a>
-              </motion.div>
-
-              {/* Cinematic Mode Trigger */}
-              <motion.div
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0 }
-                }
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.25, delay: 0.32, ease: "easeOut" }}
-              >
-                <Link
-                  to="/cinematic"
-                  className="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium text-[#111111] bg-black/5 border border-black/10 hover:border-[#D72638] hover:text-[#D72638] transition-colors"
-                  title="View Cinematic Intro"
-                >
-                  Cinematic Intro
-                </Link>
-              </motion.div>
-            </nav>
-
-            {/* Mobile menu toggle */}
+            {/* Universal Hamburger Toggle Button (All Viewports) */}
             <motion.div
-              className="lg:hidden flex items-center gap-2"
               initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
+              className="relative flex items-center"
             >
-              <a
-                href={personalInfo.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2 py-1 rounded-md text-[11px] font-mono font-bold text-[#FFF3E0] bg-[#D72638] inline-flex items-center gap-1"
-              >
-                <Download size={11} />
-                <span>Resume</span>
-              </a>
-
               <motion.button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                whileTap={{ scale: 0.92 }}
-                className="p-2 text-[#111111] hover:text-[#D72638] rounded-lg border border-black/10 bg-white/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D72638] transition-colors"
+                type="button"
+                onClick={() => setIsMenuOpen((prev) => !prev)}
+                whileTap={prefersReducedMotion ? {} : { scale: 0.92 }}
+                className={`p-2 rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D72638] ${
+                  isMenuOpen
+                    ? "bg-[#D72638] text-[#FFF3E0] shadow-sm"
+                    : "text-[#111111] hover:text-[#D72638] hover:bg-[#111111]/5"
+                }`}
                 aria-label={
                   isMenuOpen ? "Close navigation menu" : "Open navigation menu"
                 }
                 aria-expanded={isMenuOpen}
+                aria-controls="primary-navigation-drawer"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {isMenuOpen ? (
                     <motion.span
                       key="x"
-                      initial={{ rotate: -90, opacity: 0 }}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { rotate: -90, opacity: 0 }
+                      }
                       animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 90, opacity: 0 }}
+                      exit={
+                        prefersReducedMotion
+                          ? undefined
+                          : { rotate: 90, opacity: 0 }
+                      }
                       transition={{ duration: 0.18 }}
+                      className="flex items-center justify-center"
                     >
-                      <X size={20} />
+                      <X size={22} strokeWidth={2} />
                     </motion.span>
                   ) : (
                     <motion.span
                       key="menu"
-                      initial={{ rotate: 90, opacity: 0 }}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { rotate: 90, opacity: 0 }
+                      }
                       animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: -90, opacity: 0 }}
+                      exit={
+                        prefersReducedMotion
+                          ? undefined
+                          : { rotate: -90, opacity: 0 }
+                      }
                       transition={{ duration: 0.18 }}
+                      className="flex items-center justify-center"
                     >
-                      <Menu size={20} />
+                      <Menu size={22} strokeWidth={2} />
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -276,88 +192,127 @@ const Layout = () => {
           </div>
         </div>
 
-        {/* Mobile dropdown */}
+        {/* Collapsible Navigation Menu Panel (Desktop Popover + Mobile Sheet) */}
         <AnimatePresence>
           {isMenuOpen && (
-            <motion.div
-              key="mobile-menu"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:hidden overflow-hidden bg-[#FFF3E0]/98 backdrop-blur-2xl border-b border-[#D72638]/20"
+            <motion.nav
+              id="primary-navigation-drawer"
+              aria-label="Main Navigation"
+              key="nav-drawer"
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, y: -10, scale: 0.97 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                prefersReducedMotion
+                  ? undefined
+                  : { opacity: 0, y: -8, scale: 0.97 }
+              }
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute top-[calc(100%+0.35rem)] right-4 sm:right-8 lg:right-14 w-[calc(100%-2rem)] sm:w-80 rounded-2xl bg-[#FFF3E0]/98 backdrop-blur-2xl border border-[#111111]/12 shadow-[0_20px_50px_rgba(17,17,17,0.14)] overflow-hidden"
             >
-              <div className="px-4 pt-3 pb-4 space-y-1">
-                {navLinks.map((link, idx) => (
-                  <motion.div
-                    key={link.to}
-                    initial={
-                      prefersReducedMotion ? false : { opacity: 0, x: -12 }
-                    }
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: idx * 0.04,
-                      duration: 0.2,
-                      ease: "easeOut",
-                    }}
-                  >
-                    <Link
-                      to={link.to}
-                      onClick={() => setIsMenuOpen(false)}
-                      className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#333333] hover:text-[#D72638] hover:bg-[#D72638]/5 transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
+              <div className="p-4 space-y-1">
+                {navLinks.map((link, idx) => {
+                  const isHash = link.to.includes("#");
+                  const hashName = isHash ? link.to.split("#")[1] : "";
+                  const isActive = isHash
+                    ? location.hash === `#${hashName}`
+                    : location.pathname === link.to;
 
-                <div className="pt-2 flex items-center gap-3 px-3">
-                  <a
-                    href={personalInfo.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg text-[#333333] hover:text-[#D72638] bg-black/5"
-                    aria-label="GitHub"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
-                  <a
-                    href={personalInfo.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg text-[#333333] hover:text-[#D72638] bg-black/5"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin className="w-5 h-5" />
-                  </a>
+                  return (
+                    <motion.div
+                      key={link.to}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, x: -10 }
+                      }
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        delay: idx * 0.035,
+                        duration: 0.18,
+                        ease: "easeOut",
+                      }}
+                    >
+                      <Link
+                        to={link.to}
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                          isActive
+                            ? "text-[#D72638] bg-[#D72638]/10 border border-[#D72638]/20"
+                            : "text-[#222222] hover:text-[#D72638] hover:bg-[#D72638]/5"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        {isActive && (
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-[#D72638]"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+
+                <div
+                  className="my-2.5 border-t border-[#111111]/10"
+                  aria-hidden="true"
+                />
+
+                {/* Social links + Cinematic Intro */}
+                <div className="flex items-center justify-between gap-2 px-1 py-1">
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={personalInfo.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 rounded-xl text-[#222222] hover:text-[#D72638] bg-black/5 hover:bg-[#D72638]/10 transition-colors"
+                      aria-label="GitHub Profile"
+                    >
+                      <Github className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={personalInfo.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 rounded-xl text-[#222222] hover:text-[#D72638] bg-black/5 hover:bg-[#D72638]/10 transition-colors"
+                      aria-label="LinkedIn Profile"
+                    >
+                      <Linkedin className="w-4 h-4" />
+                    </a>
+                  </div>
+
                   <Link
                     to="/cinematic"
                     onClick={() => setIsMenuOpen(false)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-[#111111] bg-black/5 border border-black/10"
+                    className="px-3 py-1.5 rounded-xl text-xs font-mono font-medium text-[#111111] bg-black/5 border border-black/10 hover:border-[#D72638] hover:text-[#D72638] transition-colors"
                   >
                     Cinematic Intro
                   </Link>
                 </div>
 
+                {/* Primary Resume CTA */}
                 <div className="pt-2">
                   <a
                     href={personalInfo.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-xs font-mono font-bold text-[#FFF3E0] bg-[#D72638] shadow-sm"
+                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-mono font-bold text-[#FFF3E0] bg-[#D72638] hover:bg-[#b81d2d] transition-colors shadow-sm"
+                    aria-label="Download Resume PDF"
                   >
                     <Download size={14} />
                     <span>Download Resume</span>
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </motion.nav>
           )}
         </AnimatePresence>
       </motion.header>
 
-      {/* ── Main Content ────────────────────────────────────────────────────── */}
-      <main className="flex-grow w-full pt-16">
+      {/* ── Main Content (Home bleeds cleanly under transparent header) ───── */}
+      <main className={`flex-grow w-full ${isHome ? "" : "pt-16"}`}>
         <Outlet />
       </main>
 

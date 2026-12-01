@@ -41,7 +41,7 @@ const Footer = () => {
               AWS cloud deployments.
             </p>
             <div className="pt-2 flex items-center gap-2 font-mono text-xs text-[#555555]">
-              <span className="w-2 h-2 rounded-full bg-[#D72638]" />
+              
               <span>{personalInfo.availability}</span>
             </div>
           </div>
@@ -133,10 +133,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-[#111111]/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-[#555555]">
-          <p>
-            &copy; {new Date().getFullYear()} {personalInfo.name}. Built with
-            React &amp; Tailwind.
-          </p>
+         
           <p>Open to work &middot; India (hybrid/on-site) &middot; Remote</p>
         </div>
       </motion.div>

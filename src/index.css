@@ -44,11 +44,13 @@
     "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-netflix: "Bebas Neue", sans-serif;
+  --font-hero: "Bebas Neue", "Plus Jakarta Sans", sans-serif;
 }
 
 @layer base {
   :root,
   .dark {
+    --font-hero: "Bebas Neue", "Plus Jakarta Sans", sans-serif;
     --bg: #fff3e0;
     --surface: #faecd6;
     --surface-card: #f5e4ca;

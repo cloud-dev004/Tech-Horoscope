@@ -1,6 +1,3 @@
-import awsIcon from "../assets/aws.svg";
-import sqlIcon from "../assets/sql.svg";
-
 export const personalInfo = {
   name: "Peratchi Manikandan",
   headline: "Full Stack Developer | MERN | AWS",
@@ -46,11 +43,6 @@ export const skills = {
       focus: "Semantic markup, Responsive design",
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
     },
-    {
-      name: "Tailwind CSS",
-      focus: "Utility-first design & modern styling",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
-    },
   ],
   backend: [
     {
@@ -59,7 +51,7 @@ export const skills = {
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
     },
     {
-      name: "Flask & FastAPI",
+      name: "Flask & FastAPI (Basic)",
       focus: "Python microservices & APIs",
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
     },
@@ -76,31 +68,26 @@ export const skills = {
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
     },
     {
-      name: "MySQL",
-      focus: "Relational schemas, constraints & transactions",
+      name: "MySQL / SQL",
+      focus: "Relational schemas, queries & constraints",
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
-    },
-    {
-      name: "SQL",
-      focus: "Relational database queries & optimization",
-      icon: sqlIcon,
     },
   ],
   cloud: [
     {
       name: "AWS EC2",
       focus: "Virtual server hosting & management",
-      icon: awsIcon,
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg",
     },
     {
       name: "AWS S3",
       focus: "Cloud object storage",
-      icon: awsIcon,
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg",
     },
     {
       name: "AWS RDS",
       focus: "Managed relational database services",
-      icon: awsIcon,
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg",
     },
   ],
   tools: [
@@ -113,12 +100,8 @@ export const skills = {
       name: "Postman",
       focus: "API testing & documentation",
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
-    },
-    {
-      name: "Docker (basic)",
-      focus: "Containerization fundamentals",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
-    },
+    }
+    
   ],
   core: [
     {
