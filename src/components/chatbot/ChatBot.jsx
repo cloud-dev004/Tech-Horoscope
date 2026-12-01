@@ -1,12 +1,12 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Bot, Send, Mic, MicOff, X, Sparkles } from "lucide-react";
+import { Bot, Send, Mic, MicOff, X, Sparkles, RotateCcw } from "lucide-react";
 import { sendChatMessage } from "../../services/chatService.js";
 import "./ChatBot.css";
 
 /* ── Constants ────────────────────────────────────────────────────────────── */
 
-const GREETING = `Hi! I am Mani's Portfolio AI 👋
+const GREETING = `Hi! I am Mini Bot 🤖
 
 I can help you learn about his skills, projects, experience, and more.
 
@@ -115,11 +115,17 @@ function renderInline(text) {
 }
 
 /* ── Typing Indicator ─────────────────────────────────────────────────────── */
-const TypingIndicator = () => (
-  <div className="chatbot-typing" aria-label="Assistant is typing">
-    <div className="chatbot-typing-dot" />
-    <div className="chatbot-typing-dot" />
-    <div className="chatbot-typing-dot" />
+const TypingIndicator = ({ status }) => (
+  <div
+    className="chatbot-typing-wrap"
+    aria-label={status || "Assistant is typing"}
+  >
+    <div className="chatbot-typing">
+      <div className="chatbot-typing-dot" />
+      <div className="chatbot-typing-dot" />
+      <div className="chatbot-typing-dot" />
+    </div>
+    {status && <span className="chatbot-typing-status">{status}</span>}
   </div>
 );
 
@@ -148,11 +154,14 @@ const ChatBot = () => {
   ]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [loadingStatus, setLoadingStatus] = useState("");
+  const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState(null);
   const [isListening, setIsListening] = useState(false);
   const [voiceSupported, setVoiceSupported] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(true);
+  const [followUps, setFollowUps] = useState([]);
 
   const messagesEndRef = useRef(null);
   const messagesContainerRef = useRef(null);
@@ -161,6 +170,7 @@ const ChatBot = () => {
   const prevMessagesCountRef = useRef(messages.length);
   const textareaRef = useRef(null);
   const recognitionRef = useRef(null);
+  const streamTimerRef = useRef(null);
 
   useAutoResizeTextarea(textareaRef, inputValue);
 
@@ -216,11 +226,84 @@ const ChatBot = () => {
     }
   }, [isOpen]);
 
+  const stopStreaming = useCallback(() => {
+    if (streamTimerRef.current) {
+      clearInterval(streamTimerRef.current);
+      streamTimerRef.current = null;
+    }
+    setIsStreaming(false);
+  }, []);
+
+  const streamAssistantReply = useCallback(
+    (fullText, topicId, nextFollowUps) => {
+      stopStreaming();
+
+      if (prefersReducedMotion || !fullText) {
+        setMessages((prev) => [
+          ...prev,
+          { role: "assistant", content: fullText, topicId },
+        ]);
+        setFollowUps(nextFollowUps || []);
+        return;
+      }
+
+      // Split preserving whitespace/newlines so markdown bullets stream cleanly
+      const tokens = fullText.split(/(\s+)/);
+      const step = Math.max(2, Math.ceil(tokens.length / 22));
+      let cursor = 0;
+
+      setIsStreaming(true);
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: "", topicId },
+      ]);
+
+      streamTimerRef.current = setInterval(() => {
+        cursor = Math.min(tokens.length, cursor + step);
+        const partial = tokens.slice(0, cursor).join("");
+
+        setMessages((prev) => {
+          if (prev.length === 0) return prev;
+          const next = [...prev];
+          next[next.length - 1] = {
+            ...next[next.length - 1],
+            content: partial,
+          };
+          return next;
+        });
+
+        if (isNearBottomRef.current) {
+          messagesEndRef.current?.scrollIntoView({
+            behavior: "auto",
+            block: "nearest",
+          });
+        }
+
+        if (cursor >= tokens.length) {
+          stopStreaming();
+          setFollowUps(nextFollowUps || []);
+        }
+      }, 18);
+    },
+    [prefersReducedMotion, stopStreaming],
+  );
+
+  const handleReset = useCallback(() => {
+    stopStreaming();
+    setMessages([{ role: "assistant", content: GREETING }]);
+    setFollowUps([]);
+    setShowSuggestions(true);
+    setError(null);
+    setLoadingStatus("");
+    setIsLoading(false);
+    setTimeout(() => textareaRef.current?.focus(), 50);
+  }, [stopStreaming]);
+
   /* ── Send Message ───────────────────────────────────────────────────────── */
   const handleSend = useCallback(
     async (textOverride) => {
       const text = (textOverride ?? inputValue).trim();
-      if (!text || isLoading) return;
+      if (!text || isLoading || isStreaming) return;
 
       const userMessage = { role: "user", content: text };
       const updatedMessages = [...messages, userMessage];
@@ -229,27 +312,40 @@ const ChatBot = () => {
       setMessages(updatedMessages);
       setInputValue("");
       setError(null);
+      setLoadingStatus("Thinking...");
       setIsLoading(true);
       setShowSuggestions(false);
+      setFollowUps([]);
 
       try {
-        // Only send user/assistant messages to the backend (exclude greeting)
         const historyToSend = updatedMessages.filter(
           (m) => m.role === "user" || m.role === "assistant",
         );
-        const reply = await sendChatMessage(historyToSend);
-        setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+        const result = await sendChatMessage(historyToSend, {
+          onStatus: (status) => setLoadingStatus(status),
+        });
+        const replyText =
+          typeof result === "string" ? result : result?.text || "";
+        const nextFollowUps =
+          typeof result === "object" ? result?.followUps || [] : [];
+        const topicId =
+          typeof result === "object" ? result?.topicId || null : null;
+
+        setIsLoading(false);
+        setLoadingStatus("");
+        streamAssistantReply(replyText, topicId, nextFollowUps);
       } catch (err) {
+        setIsLoading(false);
+        setLoadingStatus("");
         setError(
           err.message ||
             "Sorry, I couldn't process that right now. Please try again.",
         );
       } finally {
-        setIsLoading(false);
         setTimeout(() => textareaRef.current?.focus(), 50);
       }
     },
-    [inputValue, isLoading, messages],
+    [inputValue, isLoading, isStreaming, messages, streamAssistantReply],
   );
 
   /* ── Keyboard Handler ────────────────────────────────────────────────────── */
@@ -339,8 +435,9 @@ const ChatBot = () => {
   useEffect(() => {
     return () => {
       recognitionRef.current?.stop();
+      stopStreaming();
     };
-  }, []);
+  }, [stopStreaming]);
 
   /* ── Render ──────────────────────────────────────────────────────────────── */
   return (
@@ -444,7 +541,7 @@ const ChatBot = () => {
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
             role="dialog"
-            aria-label="Mani's Portfolio AI Chat"
+            aria-label="Mini Bot Chat"
             aria-modal="true"
           >
             {/* ── Header ─────────────────────────────────────────────────── */}
@@ -454,21 +551,31 @@ const ChatBot = () => {
                   <Sparkles size={16} className="chatbot-icon" />
                 </div>
                 <div>
-                  <div className="chatbot-header-name">
-                    Portfolio Engineering Assistant
-                  </div>
+                  <div className="chatbot-header-name">Mini Bot 🤖</div>
                   <div className="chatbot-header-sub">
-                    Direct model query interface
+                    Skills, projects &amp; AWS assistant
                   </div>
                 </div>
               </div>
-              <button
-                className="chatbot-close-btn"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close chat panel"
-              >
-                <X size={15} />
-              </button>
+              <div className="chatbot-header-actions">
+                {messages.length > 1 && (
+                  <button
+                    className="chatbot-close-btn"
+                    onClick={handleReset}
+                    aria-label="Reset conversation"
+                    title="Start new conversation"
+                  >
+                    <RotateCcw size={14} />
+                  </button>
+                )}
+                <button
+                  className="chatbot-close-btn"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close chat panel"
+                >
+                  <X size={15} />
+                </button>
+              </div>
             </div>
 
             {/* ── Messages ───────────────────────────────────────────────── */}
@@ -510,13 +617,41 @@ const ChatBot = () => {
                 )}
               </AnimatePresence>
 
+              {/* ── Contextual Follow-Up Chips ─────────────────────────────── */}
+              <AnimatePresence>
+                {!showSuggestions &&
+                  !isLoading &&
+                  !isStreaming &&
+                  followUps.length > 0 && (
+                    <motion.div
+                      className="chatbot-suggestions chatbot-followups"
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      aria-label="Follow-up suggestions"
+                    >
+                      {followUps.map((q) => (
+                        <button
+                          key={q}
+                          className="chatbot-suggestion-btn"
+                          onClick={() => handleSend(q)}
+                          disabled={isLoading || isStreaming}
+                          aria-label={`Ask: ${q}`}
+                        >
+                          {q}
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+              </AnimatePresence>
+
               {isLoading && (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
-                  <TypingIndicator />
+                  <TypingIndicator status={loadingStatus} />
                 </motion.div>
               )}
 
@@ -572,7 +707,7 @@ const ChatBot = () => {
                     setError(null);
                   }}
                   onKeyDown={handleKeyDown}
-                  disabled={isLoading}
+                  disabled={isLoading || isStreaming}
                   rows={1}
                   aria-label="Chat message input"
                   aria-multiline="true"
@@ -582,7 +717,7 @@ const ChatBot = () => {
                 <button
                   className={`chatbot-input-btn chatbot-mic-btn${isListening ? " chatbot-mic-btn--active" : ""}`}
                   onClick={toggleVoice}
-                  disabled={isLoading}
+                  disabled={isLoading || isStreaming}
                   aria-label={
                     isListening
                       ? "Stop voice input"
@@ -605,7 +740,7 @@ const ChatBot = () => {
                 <button
                   className="chatbot-input-btn chatbot-send-btn"
                   onClick={() => handleSend()}
-                  disabled={isLoading || !inputValue.trim()}
+                  disabled={isLoading || isStreaming || !inputValue.trim()}
                   aria-label="Send message"
                 >
                   <Send size={14} />

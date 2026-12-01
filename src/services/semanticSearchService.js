@@ -7,10 +7,11 @@ let extractorPromise = null;
 
 /**
  * Lazily loads the Transformers.js feature-extraction pipeline only when
- * a visitor submits a question to match against pre-computed Q&A vectors.
+ * a visitor submits a relevant query to match against pre-computed vectors.
  */
-async function getExtractor() {
+async function getExtractor(onStatus) {
   if (!extractorPromise) {
+    onStatus?.("Warming up AI search (first query)...");
     extractorPromise = import("@huggingface/transformers").then(
       ({ pipeline }) =>
         pipeline("feature-extraction", MODEL_ID, {
@@ -33,39 +34,43 @@ function dotProduct(vecA, vecB) {
 }
 
 /**
- * Matches a visitor's question against pre-computed multi-variant Q&A vectors.
+ * Returns top semantic matches above threshold for a visitor's question.
  * @param {string} query
- * @returns {Promise<string>}
+ * @param {{ maxResults?: number, onStatus?: (status: string) => void }} [options]
+ * @returns {Promise<Array<{ id: string, answer: string, score: number }>>}
  */
-export async function findSemanticAnswer(query) {
+export async function findSemanticMatches(
+  query,
+  { maxResults = 2, onStatus } = {},
+) {
   const trimmed = (query || "").trim();
-  if (!trimmed) {
-    return "Please ask a question about Peratchi Manikandan's skills, projects, experience, or education.";
-  }
+  if (!trimmed) return [];
 
-  const extractor = await getExtractor();
+  const extractor = await getExtractor(onStatus);
   const output = await extractor(trimmed, {
     pooling: "mean",
     normalize: true,
   });
   const queryVec = output.data;
 
-  let bestMatch = null;
-  let bestScore = -1;
-
+  const scored = [];
   for (const item of portfolioEmbeddings) {
+    let bestScore = -1;
     for (const vec of item.embeddings) {
       const score = dotProduct(queryVec, vec);
       if (score > bestScore) {
         bestScore = score;
-        bestMatch = item;
       }
+    }
+    if (bestScore >= SIMILARITY_THRESHOLD) {
+      scored.push({
+        id: item.id,
+        answer: item.answer,
+        score: bestScore,
+      });
     }
   }
 
-  if (!bestMatch || bestScore < SIMILARITY_THRESHOLD) {
-    return "I don't have that information. You can ask about Peratchi Manikandan's skills (MERN, Python, AWS), projects (Stocksense, Uyir, MockVoice), internship experience, education, or contact details.";
-  }
-
-  return bestMatch.answer;
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, maxResults);
 }
